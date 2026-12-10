@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +23,9 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Gate::policy(Candidate::class, CandidatePolicy::class);
+
+        // Política de contraseñas única (creación de usuarios, cambio y restablecimiento)
+        Password::defaults(fn () => Password::min(10)->mixedCase()->numbers());
 
         $this->configureRateLimiting();
     }

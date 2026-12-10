@@ -44,7 +44,7 @@ class UserController extends Controller
             'email'     => 'required|email|max:150|unique:users,email',
             'role'      => 'required|in:admin,psicologo,hr',
             'is_active' => 'boolean',
-            'password'  => ['required', 'confirmed', Password::min(8)],
+            'password'  => ['required', 'confirmed', Password::defaults()],
         ]);
 
         User::create([
@@ -71,7 +71,7 @@ class UserController extends Controller
             'email'     => "required|email|max:150|unique:users,email,{$user->id}",
             'role'      => 'required|in:admin,psicologo,hr',
             'is_active' => 'boolean',
-            'password'  => ['nullable', 'confirmed', Password::min(8)],
+            'password'  => ['nullable', 'confirmed', Password::defaults()],
         ]);
 
         $data = [

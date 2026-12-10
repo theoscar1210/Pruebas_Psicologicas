@@ -60,6 +60,8 @@ class QuestionController extends Controller
 
     public function update(Request $request, Test $test, Question $question): RedirectResponse
     {
+        abort_unless($question->test_id === $test->id, 404);
+
         $validated = $request->validate([
             'text' => 'required|string',
             'points' => 'required|integer|min:1|max:100',
@@ -96,6 +98,8 @@ class QuestionController extends Controller
 
     public function destroy(Test $test, Question $question): RedirectResponse
     {
+        abort_unless($question->test_id === $test->id, 404);
+
         $question->delete();
         // Reordena las preguntas restantes
         $test->questions()->orderBy('order')->each(function ($q, $i) {

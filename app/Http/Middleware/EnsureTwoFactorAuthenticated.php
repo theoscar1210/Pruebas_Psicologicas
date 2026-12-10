@@ -12,6 +12,14 @@ class EnsureTwoFactorAuthenticated
     {
         $user = $request->user();
 
+        // Un usuario desactivado pierde el acceso aunque tenga una sesión abierta
+        if ($user && $user->is_active === false) {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('login');
+        }
+
         if ($user && $user->two_factor_confirmed_at && !session('two_factor_authenticated')) {
             // Guardar el ID para el challenge y hacer logout temporal
             session(['two_factor_user_id' => $user->id]);

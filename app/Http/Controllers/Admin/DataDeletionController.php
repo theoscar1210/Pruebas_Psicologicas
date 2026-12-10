@@ -30,6 +30,8 @@ class DataDeletionController extends Controller
 
     public function approve(Request $request, DataDeletionRequest $deletion): RedirectResponse
     {
+        abort_unless($deletion->status === 'pending', 404);
+
         $request->validate(['admin_notes' => 'nullable|string|max:500']);
 
         $candidateName = $deletion->candidate->name;
@@ -50,6 +52,8 @@ class DataDeletionController extends Controller
 
     public function reject(Request $request, DataDeletionRequest $deletion): RedirectResponse
     {
+        abort_unless($deletion->status === 'pending', 404);
+
         $request->validate(['admin_notes' => 'required|string|max:500']);
 
         $deletion->update([

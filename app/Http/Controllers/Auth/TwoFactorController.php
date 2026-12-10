@@ -220,6 +220,7 @@ class TwoFactorController extends Controller
     private function completeLogin(\App\Models\User $user): void
     {
         Auth::login($user);
+        session()->regenerate(); // previene fijación de sesión
         session()->forget('two_factor_user_id');
         session(['two_factor_authenticated' => true]);
     }

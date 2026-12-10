@@ -570,8 +570,140 @@
                 @endif
                 {{-- ── fin SJT Líder SG-SST ── --}}
 
+                {{-- ── EMC-CLUB (solo RRHH/Admin) ── --}}
+                @if($assignment->test->test_type === 'emc_club')
+                @php $emc = \App\Services\EmcClubScoringService::summary($assignment); @endphp
+                @if($emc)
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center gap-2 mb-3">
+                        <h4 class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Interpretación de resultados</h4>
+                        <span class="ml-auto text-[10px] font-semibold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full uppercase tracking-wide">Solo RRHH</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-slate-50/70 rounded-lg p-3">
+                            <p class="text-sm text-slate-800"><span class="font-medium">Estilo predominante:</span> {{ implode(' y ', $emc['predominantes']) }}</p>
+                        </div>
+
+                        @if(count($emc['alertas']))
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                            <p class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-1">Alertas</p>
+                            <ul class="list-disc list-inside space-y-0.5">
+                                @foreach($emc['alertas'] as $alerta)
+                                    <li class="text-xs text-red-700">{{ $alerta }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+
+                        @foreach($emc['estilos'] as $e)
+                        @php
+                            $eBar = $e['alerta'] ? 'bg-red-400' : match($e['nivel']) {
+                                'Alto' => 'bg-brand-500', 'Medio' => 'bg-slate-400', default => 'bg-amber-400',
+                            };
+                            $eBadge = $e['alerta'] ? 'bg-red-100 text-red-700' : match($e['nivel']) {
+                                'Alto' => 'bg-brand-100 text-brand-700', 'Medio' => 'bg-slate-200 text-slate-600', default => 'bg-amber-100 text-amber-700',
+                            };
+                        @endphp
+                        <div class="bg-slate-50/70 rounded-lg p-3 {{ $e['alerta'] ? 'ring-1 ring-red-200' : '' }}">
+                            <div class="flex items-center justify-between gap-3 mb-1.5">
+                                <span class="text-sm font-medium text-slate-800">{{ $e['nombre'] }}</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="text-xs text-slate-500 font-mono">{{ $e['puntaje'] }}/{{ $e['maximo'] }}</span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $eBadge }}">{{ $e['nivel'] }}</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                <div class="{{ $eBar }} h-1.5 rounded-full transition-all" x-data :style="{ width: '{{ round($e['puntaje'] / $e['maximo'] * 100) }}%' }"></div>
+                            </div>
+                        </div>
+                        @endforeach
+
+                        <div class="bg-slate-50/70 rounded-lg p-3">
+                            <p class="text-xs text-slate-600">Deseabilidad social (validez): <span class="font-mono">{{ $emc['ds']['puntaje'] }}/{{ $emc['ds']['maximo'] }}</span>
+                                @if($emc['ds']['idealizado']) <span class="text-red-700 font-semibold">— posibles respuestas idealizadas</span> @endif
+                            </p>
+                        </div>
+
+                        <p class="text-[10px] text-slate-400">Baremo provisional, requiere validación local; autorreporte, usar junto con entrevista y SJT.</p>
+                    </div>
+                </div>
+                @endif
+                @endif
+                {{-- ── fin EMC-CLUB ── --}}
+
+                {{-- ── ELS-CLUB (solo RRHH/Admin) ── --}}
+                @if($assignment->test->test_type === 'els_club')
+                @php
+                    $els = \App\Services\ElsClubScoringService::summary($assignment);
+                    $elsIdxBadge = $els ? match($els['indice_nivel']) {
+                        'Alto' => 'bg-emerald-100 text-emerald-700', 'Medio' => 'bg-slate-200 text-slate-600', default => 'bg-red-100 text-red-700',
+                    } : '';
+                @endphp
+                @if($els)
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center gap-2 mb-3">
+                        <h4 class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Interpretación de resultados</h4>
+                        <span class="ml-auto text-[10px] font-semibold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full uppercase tracking-wide">Solo RRHH</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-slate-50/70 rounded-lg p-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="text-sm font-medium text-slate-800">Índice de liderazgo en seguridad</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="text-xs text-slate-500 font-mono">{{ $els['indice'] }}/{{ $els['indice_maximo'] }}</span>
+                                    <span class="text-sm font-bold px-3 py-1 rounded-full {{ $elsIdxBadge }}">{{ $els['indice_nivel'] }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if(count($els['alertas']))
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                            <p class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-1">Alertas</p>
+                            <ul class="list-disc list-inside space-y-0.5">
+                                @foreach($els['alertas'] as $alerta)
+                                    <li class="text-xs text-red-700">{{ $alerta }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+
+                        @foreach($els['factores'] as $f)
+                        @php
+                            // En PAS (liderazgo pasivo) un puntaje alto es desfavorable: colores invertidos.
+                            $fGood = $f['desfavorable'] ? $f['nivel'] === 'Bajo' : $f['nivel'] === 'Alto';
+                            $fBad  = $f['desfavorable'] ? $f['nivel'] === 'Alto' : $f['nivel'] === 'Bajo';
+                            $fBar   = $fBad ? 'bg-red-400' : ($fGood ? 'bg-emerald-500' : 'bg-slate-400');
+                            $fBadge = $fBad ? 'bg-red-100 text-red-700' : ($fGood ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600');
+                        @endphp
+                        <div class="bg-slate-50/70 rounded-lg p-3 {{ $fBad ? 'ring-1 ring-red-200' : '' }}">
+                            <div class="flex items-center justify-between gap-3 mb-1.5">
+                                <span class="text-sm font-medium text-slate-800">{{ $f['nombre'] }}@if($f['desfavorable']) <span class="text-[10px] font-normal text-slate-400">(alto es desfavorable)</span>@endif</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="text-xs text-slate-500 font-mono">{{ $f['puntaje'] }}/{{ $f['maximo'] }}</span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $fBadge }}">{{ $f['nivel'] }}</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                <div class="{{ $fBar }} h-1.5 rounded-full transition-all" x-data :style="{ width: '{{ round($f['puntaje'] / $f['maximo'] * 100) }}%' }"></div>
+                            </div>
+                        </div>
+                        @endforeach
+
+                        <div class="bg-slate-50/70 rounded-lg p-3">
+                            <p class="text-xs text-slate-600">Deseabilidad social (validez): <span class="font-mono">{{ $els['ds']['puntaje'] }}/{{ $els['ds']['maximo'] }}</span>
+                                @if($els['ds']['idealizado']) <span class="text-red-700 font-semibold">— posibles respuestas idealizadas</span> @endif
+                            </p>
+                        </div>
+
+                        <p class="text-[10px] text-slate-400">Baremo provisional, requiere validación local; autorreporte, usar junto con entrevista y SJT.</p>
+                    </div>
+                </div>
+                @endif
+                @endif
+                {{-- ── fin ELS-CLUB ── --}}
+
                 {{-- ── INTERPRETACIÓN DE RESULTADOS DIMENSIONAL (solo RRHH/Admin) ── --}}
-                @if($assignment->dimensionScores->isNotEmpty() && $assignment->test->test_type !== 'sjt_lider_sst')
+                @if($assignment->dimensionScores->isNotEmpty() && !in_array($assignment->test->test_type, ['sjt_lider_sst', 'emc_club', 'els_club'], true))
                 <div class="mt-4 pt-4 border-t border-slate-100">
                     <div class="flex items-center gap-2 mb-3">
                         <svg class="w-3.5 h-3.5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

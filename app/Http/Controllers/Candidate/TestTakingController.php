@@ -60,7 +60,7 @@ class TestTakingController extends Controller
 
             Log::warning('Candidate access failed', [
                 'ip'       => $ip,
-                'code'     => strtoupper($request->access_code),
+                'code'     => substr(strtoupper($request->access_code), 0, 2) . '******', // no registrar el código completo
                 'attempts' => $fails,
             ]);
 
@@ -90,6 +90,8 @@ class TestTakingController extends Controller
         Cache::forget($failKey);
         Cache::forget($blockKey);
 
+        // Previene fijación de sesión
+        $request->session()->regenerate();
         session(['candidate_id' => $candidate->id]);
 
         return redirect()->route('candidate.dashboard');
@@ -197,6 +199,14 @@ class TestTakingController extends Controller
         $candidate = $this->getSessionCandidate();
         if (!$candidate || $assignment->candidate_id !== $candidate->id) {
             return response()->json(['error' => 'No autorizado'], 403);
+        }
+
+        // Solo se puede responder una prueba en curso y vigente
+        if (!$assignment->isInProgress()) {
+            return response()->json(['error' => 'La prueba no está en curso.'], 409);
+        }
+        if ($assignment->isExpired()) {
+            return response()->json(['error' => 'La prueba ha expirado.'], 409);
         }
 
         $validated = $request->validate([

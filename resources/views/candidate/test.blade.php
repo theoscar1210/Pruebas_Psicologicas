@@ -212,8 +212,8 @@ window.testApp=function({ assignmentId, saveUrl, timeRemaining, totalQuestions, 
      Motor gráfico portado de raven_progressive_matrices_test.html
 ════════════════════════════════════════════════════════════════════ --}}
 <script nonce="{{ app('csp-nonce') }}">
-window.RAVEN_QUESTIONS    = {!! json_encode($ravenMeta) !!};
-window.RAVEN_SAVED        = {!! json_encode($savedAnswers) !!};
+window.RAVEN_QUESTIONS    = @js($ravenMeta);
+window.RAVEN_SAVED        = @js($savedAnswers);
 </script>
 
 <style>
@@ -458,7 +458,7 @@ window.RAVEN_SAVED        = {!! json_encode($savedAnswers) !!};
         saveUrl: '{{ route('candidate.answer', $assignment) }}',
         timeRemaining: {{ $assignment->time_remaining ?? 'null' }},
         totalQuestions: {{ $totalQ }},
-        savedAnswers: {!! json_encode($savedAnswers) !!}
+        savedAnswers: @js($savedAnswers)
     })"
     x-init="init()"
 >

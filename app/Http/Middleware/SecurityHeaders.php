@@ -13,7 +13,8 @@ class SecurityHeaders
         $response = $next($request);
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');
-        // X-Frame-Options omitido: cubierto por CSP frame-ancestors 'none'
+        // Complemento legacy de CSP frame-ancestors 'none' (navegadores antiguos)
+        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
 

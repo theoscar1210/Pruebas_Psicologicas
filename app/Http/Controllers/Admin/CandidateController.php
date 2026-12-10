@@ -116,6 +116,9 @@ class CandidateController extends Controller
 
     public function assignTest(Request $request, Candidate $candidate): RedirectResponse
     {
+        // RRHH solo tiene vista simplificada: no gestiona asignaciones de pruebas
+        abort_if($request->user()->role === 'hr', 403, 'No tienes permiso para realizar esta acción.');
+
         $validated = $request->validate([
             'test_id'    => 'required|exists:tests,id',
             'expires_at' => 'nullable|date|after:yesterday',
@@ -166,8 +169,11 @@ class CandidateController extends Controller
             ->with('success', "Candidato «{$name}» eliminado permanentemente.");
     }
 
-    public function destroyAssignment(TestAssignment $assignment): RedirectResponse
+    public function destroyAssignment(Request $request, TestAssignment $assignment): RedirectResponse
     {
+        // Acción destructiva (borra respuestas y resultados): no disponible para RRHH
+        abort_if($request->user()->role === 'hr', 403, 'No tienes permiso para realizar esta acción.');
+
         $candidate = $assignment->candidate;
         $testName  = $assignment->test->name;
 

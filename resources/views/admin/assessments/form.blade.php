@@ -685,8 +685,8 @@
 
         {{-- Alpine wrapper ──────────────────────────────────────────────── --}}
         <div x-data="{
-            profile: '{{ e($savedProfile) }}',
-            profiles: {!! json_encode($alpineProfiles) !!},
+            profile: @js($savedProfile),
+            profiles: @js($alpineProfiles),
             pri(code) {
                 if (!this.profile || !this.profiles[this.profile]) return '';
                 return this.profiles[this.profile][code] || '';

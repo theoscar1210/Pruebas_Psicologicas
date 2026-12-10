@@ -72,7 +72,7 @@
             <form
                 method="POST"
                 action="{{ route('candidate.access.post') }}"
-                x-data="{ code: '{{ old('access_code', '') }}', loading: false }"
+                x-data="{ code: @js(old('access_code', '')), loading: false }"
                 @submit="loading = true">
                 @csrf
 
