@@ -5,10 +5,6 @@
 
 @section('content')
 
-@if(session('success'))
-<div class="mb-5 p-4 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">{{ session('success') }}</div>
-@endif
-
 {{-- Pendientes --}}
 <div class="mb-8">
     <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
@@ -62,7 +58,8 @@
                         @csrf
                         <div class="space-y-2">
                             <input type="text" name="admin_notes" placeholder="Motivo del rechazo (obligatorio)"
-                                   class="input input-sm w-full text-xs" required>
+                                   class="input input-sm w-full text-xs @error('admin_notes') input-error @enderror" required>
+                            @error('admin_notes') <p class="form-error">{{ $message }}</p> @enderror
                             <button type="submit" class="btn-secondary btn-sm w-full justify-center">
                                 Rechazar solicitud
                             </button>
@@ -81,7 +78,7 @@
 @if($processed->isNotEmpty())
 <div>
     <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Historial reciente</h2>
-    <div class="card border-slate-100">
+    <div class="card border-slate-100 overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-slate-100">

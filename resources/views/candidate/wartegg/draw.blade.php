@@ -30,16 +30,21 @@
     .sz-dot-md { width: 6px;  height: 6px;  background: #1e293b; border-radius: 50%; }
     .sz-dot-lg { width: 10px; height: 10px; background: #1e293b; border-radius: 50%; }
     .btn-violet { background: #7c3aed; color: white; }
+    @media (max-width: 639px) {
+        .box-btn  { width: 40px; height: 40px; }
+        .tool-btn { width: 44px; height: 44px; }
+        .size-btn { width: 40px; height: 40px; }
+    }
 </style>
 
 <div id="wzt-app" x-data>
 
     {{-- ── Barra superior: navegación entre cajas ────────────────────────── --}}
     <div class="wzt-topbar">
-        <div class="flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div class="flex items-center flex-wrap gap-x-2 gap-y-1">
             {{-- Logo compacto --}}
-            <span class="text-xs font-bold text-violet-700 mr-1 flex-shrink-0">WZT</span>
-            <div class="flex items-center gap-1.5 flex-shrink-0">
+            <span class="text-xs font-bold text-violet-700 mr-1 flex-shrink-0 order-1">WZT</span>
+            <div class="flex items-center flex-wrap gap-1.5 order-4 w-full sm:w-auto sm:order-2 justify-center sm:justify-start">
                 @foreach(['I','II','III','IV','V','VI','VII','VIII'] as $i => $roman)
                 <button class="box-btn" id="box-btn-{{ $i+1 }}" @click="switchBox({{ $i+1 }})">
                     {{ $roman }}
@@ -48,9 +53,9 @@
                 @endforeach
             </div>
             {{-- Separador --}}
-            <div class="flex-1"></div>
+            <div class="flex-1 order-2 sm:order-3"></div>
             {{-- Timer + progreso --}}
-            <div class="flex-shrink-0 flex items-center gap-3">
+            <div class="flex-shrink-0 flex items-center gap-3 order-3 sm:order-4">
                 <span id="box-timer" class="text-xs font-mono text-slate-500">00:00</span>
                 <span id="progress-label" class="text-xs text-slate-400 hidden sm:inline">0 / 8 completados</span>
             </div>

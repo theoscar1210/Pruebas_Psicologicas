@@ -1,0 +1,117 @@
+{
+  "escala": {
+    "codigo": "EMC-CLUB-01",
+    "nombre": "Escala de Estilos de Manejo de Conflicto - Contexto Club",
+    "version": "1.0 (experimental, pendiente de validación)",
+    "modelo": "Modelo de doble preocupación de 5 estilos: preocupación por los propios objetivos y preocupación por los objetivos de la otra parte (Blake y Mouton; Thomas y Kilmann; Rahim). Ítems originales escritos para un club social y deportivo.",
+    "contexto": "Club social y deportivo privado: mesa y bar, cocina, mantenimiento, aseo, camareras, botones, área administrativa, deportes, recreación, enfermería, piscina, salvavidas y jardinería.",
+    "instrucciones": "Piense en los desacuerdos que tiene en el trabajo con jefes de área, compañeros, trabajadores a su cargo o socios del club. Indique con qué frecuencia actúa como describe cada frase. No hay respuestas correctas ni incorrectas; responda según lo que hace realmente, no según lo que debería hacer.",
+    "formato": "Likert de frecuencia, 5 puntos",
+    "opciones_respuesta": [
+      { "valor": 1, "etiqueta": "Nunca" },
+      { "valor": 2, "etiqueta": "Rara vez" },
+      { "valor": 3, "etiqueta": "A veces" },
+      { "valor": 4, "etiqueta": "Con frecuencia" },
+      { "valor": 5, "etiqueta": "Siempre" }
+    ],
+    "nota_aplicacion": "Los ítems ya están intercalados por factor en el orden de aplicación. No agruparlos por estilo al presentarlos al candidato."
+  },
+  "factores": [
+    {
+      "clave": "COL",
+      "nombre": "Colaborar",
+      "descripcion": "Alta preocupación por los propios objetivos y por los de la otra parte. Busca entender el problema de fondo y construir soluciones que satisfagan a ambas partes.",
+      "alto": "Aborda los conflictos de frente y con apertura; integra la seguridad con las necesidades del servicio. Es el estilo central esperado en un Líder SG-SST.",
+      "bajo": "Tiende a resolver los conflictos sin analizar sus causas ni involucrar a la otra parte; las soluciones duran poco."
+    },
+    {
+      "clave": "COM",
+      "nombre": "Comprometer",
+      "descripcion": "Preocupación intermedia por ambas partes. Busca acuerdos rápidos en los que cada uno cede algo.",
+      "alto": "Facilita acuerdos ágiles. En SST es útil para plazos y recursos, pero es un riesgo si lleva a aceptar controles incompletos en riesgos críticos.",
+      "bajo": "Le cuesta llegar a puntos intermedios cuando la situación lo permite; puede alargar negociaciones innecesariamente."
+    },
+    {
+      "clave": "IMP",
+      "nombre": "Imponer",
+      "descripcion": "Alta preocupación por los propios objetivos y baja por los de la otra parte. Usa argumentos, norma o autoridad para que prevalezca su posición.",
+      "alto": "Firmeza para sostener su posición. Es adecuada ante riesgos inminentes, pero si se combina con Colaborar bajo indica un estilo confrontativo que genera resistencia.",
+      "bajo": "Puede tener dificultad para sostener una medida de seguridad no negociable cuando hay presión."
+    },
+    {
+      "clave": "ACO",
+      "nombre": "Acomodarse",
+      "descripcion": "Baja preocupación por los propios objetivos y alta por los de la otra parte. Cede para mantener la relación o calmar la situación.",
+      "alto": "Tiende a ceder ante jefes de área, directivos o socios. Es una alerta para un cargo que debe sostener decisiones de seguridad bajo presión.",
+      "bajo": "No cede sus posiciones con facilidad; si Colaborar también es bajo, puede ser poco flexible."
+    },
+    {
+      "clave": "EVI",
+      "nombre": "Evitar",
+      "descripcion": "Baja preocupación por los propios objetivos y por los de la otra parte. Aplaza, rodea o deja pasar los conflictos.",
+      "alto": "Deja pasar situaciones que requieren intervención. Es la alerta más importante para un Líder SG-SST, porque los riesgos no gestionados se materializan.",
+      "bajo": "Enfrenta los conflictos en lugar de dejarlos pasar."
+    },
+    {
+      "clave": "DS",
+      "nombre": "Deseabilidad social (validez)",
+      "descripcion": "Escala de control. Detecta respuestas idealizadas que casi nadie puede afirmar con sinceridad. No se interpreta como estilo.",
+      "alto": "Las respuestas pueden estar idealizadas; interpretar los estilos con cautela y verificarlos en la entrevista.",
+      "bajo": "No hay indicios de respuestas idealizadas."
+    }
+  ],
+  "calificacion": {
+    "metodo": "Suma simple de los 5 ítems de cada factor (rango 5 a 25). La escala DS tiene 4 ítems (rango 4 a 20). No hay ítems invertidos.",
+    "rangos_por_estilo": [
+      { "min": 5, "max": 11, "nivel": "Bajo" },
+      { "min": 12, "max": 18, "nivel": "Medio" },
+      { "min": 19, "max": 25, "nivel": "Alto" }
+    ],
+    "estilo_predominante": "El estilo con mayor puntaje. Si dos estilos quedan a 1 punto o menos, se reportan ambos.",
+    "perfil_esperado_lider_sst": {
+      "COL": "Alto",
+      "COM": "Medio",
+      "IMP": "Medio (firmeza sin confrontación)",
+      "ACO": "Bajo o medio",
+      "EVI": "Bajo"
+    },
+    "alertas": [
+      { "condicion": "EVI >= 19", "mensaje": "Alerta: tendencia a evitar conflictos que requieren intervención." },
+      { "condicion": "ACO >= 19", "mensaje": "Alerta: tendencia a ceder ante la presión de jefes, directivos o socios." },
+      { "condicion": "IMP >= 19 y COL <= 11", "mensaje": "Alerta: estilo confrontativo con baja búsqueda de acuerdos." },
+      { "condicion": "DS >= 17", "mensaje": "Validez: posibles respuestas idealizadas; interpretar con cautela." }
+    ],
+    "advertencia": "Rangos provisionales definidos por criterio experto. Deben recalcularse con datos del piloto. Por tratarse de autorreporte, no debe usarse como criterio único de selección."
+  },
+  "items": [
+    { "id": 1, "factor": "COL", "texto": "Busco una reunión con la otra parte para entender sus razones antes de proponer una solución." },
+    { "id": 2, "factor": "COM", "texto": "Propongo que cada parte ceda un poco para llegar a un acuerdo rápido." },
+    { "id": 3, "factor": "IMP", "texto": "Cuando estoy seguro de tener la razón, defiendo mi posición hasta que la otra parte la acepte." },
+    { "id": 4, "factor": "ACO", "texto": "Si un jefe de área insiste mucho, termino aceptando su punto de vista." },
+    { "id": 5, "factor": "EVI", "texto": "Prefiero no tocar los temas que generan tensión con otras áreas del club." },
+    { "id": 6, "factor": "DS", "texto": "Nunca he perdido la paciencia con un compañero de trabajo." },
+    { "id": 7, "factor": "COL", "texto": "Propongo soluciones que protejan a los trabajadores y que también le sirvan a la operación del club." },
+    { "id": 8, "factor": "COM", "texto": "Acepto una solución intermedia, aunque no sea la ideal, si permite avanzar." },
+    { "id": 9, "factor": "IMP", "texto": "Uso la norma y mi cargo para que se haga lo que considero correcto." },
+    { "id": 10, "factor": "ACO", "texto": "Cedo para que el ambiente de trabajo no se dañe, aunque no esté de acuerdo." },
+    { "id": 11, "factor": "EVI", "texto": "Dejo pasar las situaciones incómodas esperando que se resuelvan solas." },
+    { "id": 12, "factor": "COL", "texto": "Pongo sobre la mesa toda la información, incluso la que no me favorece, para resolver el problema de fondo." },
+    { "id": 13, "factor": "DS", "texto": "Siempre he cumplido todas las normas, sin ninguna excepción." },
+    { "id": 14, "factor": "COM", "texto": "Cuando la discusión se estanca, propongo un punto medio entre las dos posiciones." },
+    { "id": 15, "factor": "IMP", "texto": "Me cuesta ceder en una discusión, aunque la otra persona tenga buenos argumentos." },
+    { "id": 16, "factor": "ACO", "texto": "Cuando un socio o un directivo se molesta, hago lo que pide para calmar la situación." },
+    { "id": 17, "factor": "EVI", "texto": "Cuando veo que una conversación va a ser difícil, la aplazo." },
+    { "id": 18, "factor": "COL", "texto": "Invito a quienes hacen la tarea a proponer cómo cumplir una medida de seguridad sin frenar el servicio." },
+    { "id": 19, "factor": "COM", "texto": "Si no se puede hacer todo ahora, acuerdo hacer una parte y dejar el resto para después." },
+    { "id": 20, "factor": "DS", "texto": "Jamás he sentido rabia con un jefe." },
+    { "id": 21, "factor": "IMP", "texto": "Si un jefe de área no acepta una medida, llevo el caso a la gerencia para que la imponga." },
+    { "id": 22, "factor": "ACO", "texto": "Pongo las necesidades de los demás por encima de las mías para evitar roces." },
+    { "id": 23, "factor": "EVI", "texto": "Evito discutir con los jefes de área, aunque no esté de acuerdo con lo que hacen." },
+    { "id": 24, "factor": "COL", "texto": "Sigo buscando alternativas hasta encontrar una que deje satisfechas a ambas partes." },
+    { "id": 25, "factor": "COM", "texto": "Prefiero un acuerdo intermedio a seguir discutiendo." },
+    { "id": 26, "factor": "IMP", "texto": "En una discusión, insisto en mis argumentos hasta ganarla." },
+    { "id": 27, "factor": "DS", "texto": "Nunca he dicho algo de lo que después me haya arrepentido." },
+    { "id": 28, "factor": "ACO", "texto": "Si alguien con más poder no está de acuerdo, dejo mi propuesta de lado." },
+    { "id": 29, "factor": "EVI", "texto": "Si un tema puede causar conflicto, prefiero comunicarlo por correo y no en persona." }
+  ]
+}

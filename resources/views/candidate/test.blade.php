@@ -246,14 +246,14 @@ window.RAVEN_SAVED        = {!! json_encode($savedAnswers) !!};
     {{-- ── Topbar ────────────────────────────────────────────────────── --}}
     <div class="sticky top-0 z-30 bg-white border-b border-slate-100 shadow-sm">
         <div class="max-w-2xl mx-auto px-4 py-3">
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 
-                <div class="flex-1 min-w-0">
+                <div class="flex-1 min-w-0 basis-40">
                     <p class="text-sm font-semibold text-slate-900 truncate">{{ $assignment->test->name }}</p>
-                    <p class="text-xs text-slate-400">{{ $assignment->candidate->name }}</p>
+                    <p class="text-xs text-slate-400 truncate">{{ $assignment->candidate->name }}</p>
                 </div>
 
-                <div class="flex items-center gap-2 text-xs text-slate-500">
+                <div class="flex items-center gap-2 text-xs text-slate-500 flex-shrink-0">
                     <span class="font-semibold text-slate-700" x-text="current + 1"></span>
                     <span class="text-slate-300">/</span>
                     <span>{{ $totalQ }}</span>
@@ -310,7 +310,7 @@ window.RAVEN_SAVED        = {!! json_encode($savedAnswers) !!};
                 <button
                     @click="goTo({{ $i }})"
                     type="button"
-                    class="w-5 h-5 flex-shrink-0 rounded-full text-[9px] font-bold transition-all"
+                    class="w-8 h-8 sm:w-5 sm:h-5 flex-shrink-0 rounded-full text-xs sm:text-[10px] font-bold transition-all"
                     :class="{
                         'bg-brand-600 text-white scale-110': current === {{ $i }},
                         'bg-emerald-400 text-white': current !== {{ $i }} && isAnswered({{ $i }}),

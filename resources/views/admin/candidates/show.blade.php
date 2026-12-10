@@ -484,8 +484,94 @@
                 @endif
                 {{-- ── fin interpretación Raven ── --}}
 
+                {{-- ── SJT LÍDER SG-SST (solo RRHH/Admin) ── --}}
+                @if($assignment->test->test_type === 'sjt_lider_sst')
+                @php $sjt = \App\Services\SjtLiderSstScoringService::summary($assignment); @endphp
+                @if($sjt)
+                @php
+                    $sjtLevelClass = match($sjt['nivel_final']) {
+                        'Sobresaliente' => 'bg-emerald-100 text-emerald-700',
+                        'Alto'          => 'bg-brand-100 text-brand-700',
+                        'Medio'         => 'bg-slate-200 text-slate-600',
+                        default         => 'bg-red-100 text-red-700',
+                    };
+                @endphp
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center gap-2 mb-3">
+                        <svg class="w-3.5 h-3.5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <h4 class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Interpretación de resultados</h4>
+                        <span class="ml-auto text-[10px] font-semibold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full uppercase tracking-wide">Solo RRHH</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-slate-50/70 rounded-lg p-3">
+                            <div class="flex items-center justify-between gap-3 mb-1.5">
+                                <span class="text-sm font-medium text-slate-800">Puntaje total</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="text-xs text-slate-500 font-mono">{{ $sjt['total'] }}/{{ $sjt['maximo'] }} ({{ $sjt['porcentaje'] }}%)</span>
+                                    <span class="text-sm font-bold px-3 py-1 rounded-full {{ $sjtLevelClass }}">{{ $sjt['nivel_final'] }}</span>
+                                </div>
+                            </div>
+                            @if($sjt['limitado_por_alerta'])
+                                <p class="text-xs text-amber-700 font-medium mb-1">
+                                    Nivel por puntaje: {{ $sjt['nivel_por_puntaje'] }} → limitado a {{ $sjt['nivel_final'] }} por alerta
+                                </p>
+                            @endif
+                        </div>
+
+                        @if(count($sjt['alertas']))
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                            <p class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-1">Alertas críticas</p>
+                            <ul class="list-disc list-inside space-y-0.5">
+                                @foreach($sjt['alertas'] as $alerta)
+                                    <li class="text-xs text-red-700">{{ $alerta }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+
+                        @foreach($sjt['dimensiones'] as $d)
+                        @php
+                            $dBar = $d['es_brecha'] ? 'bg-red-400' : match($d['banda']) {
+                                'Fortaleza' => 'bg-emerald-500',
+                                'Adecuado'  => 'bg-brand-500',
+                                default     => 'bg-amber-400',
+                            };
+                            $dBadge = $d['es_brecha'] ? 'bg-red-100 text-red-700' : match($d['banda']) {
+                                'Fortaleza' => 'bg-emerald-100 text-emerald-700',
+                                'Adecuado'  => 'bg-brand-100 text-brand-700',
+                                default     => 'bg-amber-100 text-amber-700',
+                            };
+                        @endphp
+                        <div class="bg-slate-50/70 rounded-lg p-3 {{ $d['es_brecha'] ? 'ring-1 ring-red-200' : '' }}">
+                            <div class="flex items-center justify-between gap-3 mb-1.5">
+                                <span class="text-sm font-medium text-slate-800">{{ $d['nombre'] }}</span>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="text-xs text-slate-500 font-mono">{{ $d['puntaje'] }}/{{ $d['maximo'] }}</span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $dBadge }}">{{ $d['banda'] }}</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                <div class="{{ $dBar }} h-1.5 rounded-full transition-all" x-data :style="{ width: '{{ round($d['puntaje'] / $d['maximo'] * 100) }}%' }"></div>
+                            </div>
+                        </div>
+                        @endforeach
+
+                        <div class="bg-slate-50/70 rounded-lg p-3">
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ $sjt['interpretacion'] }}</p>
+                        </div>
+
+                        <p class="text-[10px] text-slate-400">Baremo provisional por criterio experto; recalibrar con datos locales.</p>
+                    </div>
+                </div>
+                @endif
+                @endif
+                {{-- ── fin SJT Líder SG-SST ── --}}
+
                 {{-- ── INTERPRETACIÓN DE RESULTADOS DIMENSIONAL (solo RRHH/Admin) ── --}}
-                @if($assignment->dimensionScores->isNotEmpty())
+                @if($assignment->dimensionScores->isNotEmpty() && $assignment->test->test_type !== 'sjt_lider_sst')
                 <div class="mt-4 pt-4 border-t border-slate-100">
                     <div class="flex items-center gap-2 mb-3">
                         <svg class="w-3.5 h-3.5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -587,7 +673,7 @@
                                     Ver resultados completos →
                                 </a>
                             </div>
-                            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs">
                                 <div>
                                     <p class="font-bold text-slate-800">{{ $tscSess->m1_score }}/60</p>
                                     <p class="text-slate-400">M1 SJT</p>
@@ -669,7 +755,7 @@
                                     Ver resultados completos →
                                 </a>
                             </div>
-                            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs">
                                 <div>
                                     <p class="font-bold text-slate-800">{{ $tscHSess->m1_score }}/60</p>
                                     <p class="text-slate-400">M1 SJT</p>
@@ -751,7 +837,7 @@
                                     Ver resultados completos →
                                 </a>
                             </div>
-                            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs">
                                 <div>
                                     <p class="font-bold text-slate-800">{{ $tteSess->m1_score }}/60</p>
                                     <p class="text-slate-400">M1 SJT</p>

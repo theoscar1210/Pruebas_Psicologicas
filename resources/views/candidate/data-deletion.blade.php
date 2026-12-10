@@ -58,6 +58,7 @@
                     <textarea name="reason" rows="3"
                               class="textarea w-full text-sm"
                               placeholder="Puedes indicar el motivo si lo deseas (ej. proceso finalizado, datos incorrectos, etc.)">{{ old('reason') }}</textarea>
+                    @error('reason') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-4">

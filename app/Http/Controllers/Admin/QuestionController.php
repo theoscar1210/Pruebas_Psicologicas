@@ -26,7 +26,7 @@ class QuestionController extends Controller
             'points' => 'required|integer|min:1|max:100',
             'is_required' => 'boolean',
             'options' => 'required_unless:type,open|array|min:2',
-            'options.*.text' => 'required|string|max:500',
+            'options.*.text' => 'required|string|max:1000',
             'options.*.value' => 'required|numeric',
             'options.*.is_correct' => 'boolean',
         ]);
@@ -66,7 +66,7 @@ class QuestionController extends Controller
             'is_required' => 'boolean',
             'options' => 'nullable|array|min:2',
             'options.*.id' => 'nullable|exists:question_options,id',
-            'options.*.text' => 'required|string|max:500',
+            'options.*.text' => 'required|string|max:1000',
             'options.*.value' => 'required|numeric',
             'options.*.is_correct' => 'boolean',
         ]);

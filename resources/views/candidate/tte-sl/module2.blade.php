@@ -29,7 +29,7 @@
     {{-- Leyenda --}}
     <div class="card border-brand-100 bg-brand-50/30 mb-6">
         <div class="card-body py-3">
-            <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-semibold">
+            <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-semibold break-words [&>div]:min-w-0">
                 <div class="text-red-600">1<br><span class="font-normal text-slate-500">Totalmente<br>en desacuerdo</span></div>
                 <div class="text-orange-500">2<br><span class="font-normal text-slate-500">En<br>desacuerdo</span></div>
                 <div class="text-slate-500">3<br><span class="font-normal text-slate-500">Ni / ni</span></div>
@@ -141,7 +141,7 @@
                                 5 => 'has-[:checked]:bg-emerald-100 has-[:checked]:border-emerald-400 has-[:checked]:text-emerald-700',
                             };
                             @endphp
-                            <label class="flex-1 flex flex-col items-center gap-1 cursor-pointer py-2 px-1 rounded-lg border border-slate-100 hover:border-brand-200 hover:bg-brand-50/30 transition-all {{ $labelClasses }}">
+                            <label class="flex-1 flex flex-col items-center gap-1 cursor-pointer py-3 sm:py-2 px-1 rounded-lg border border-slate-100 hover:border-brand-200 hover:bg-brand-50/30 transition-all {{ $labelClasses }}">
                                 <input type="radio"
                                        name="m2[{{ $num }}]"
                                        value="{{ $val }}"

@@ -98,6 +98,7 @@
         @csrf
         @if($isEdit) @method('PUT') @endif
         <input type="hidden" name="assessment_type" value="{{ $type }}">
+        @error('scores') <p class="form-error mb-3">{{ $message }}</p> @enderror
 
         {{-- ══ WARTEGG ══════════════════════════════════════════════════════ --}}
         @if($type === 'wartegg')
@@ -441,7 +442,7 @@
                                     </label>
                                     @endfor
                                 </div>
-                                <div class="flex justify-between text-[9px] text-slate-400 mt-1">
+                                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                                     <span>Muy deficiente</span><span>Muy destacado</span>
                                 </div>
                             </div>
@@ -882,7 +883,7 @@
                                             border-slate-200 bg-white text-slate-400
                                             peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700">
                                     <span class="block text-sm font-bold">{{ $bv }}</span>
-                                    <span class="block text-[9px] leading-tight mt-0.5">{{ ['','No dem.','Debajo','Nivel','Encima','Sobresal.'][$bv] }}</span>
+                                    <span class="block text-[10px] leading-tight mt-0.5">{{ ['','No dem.','Debajo','Nivel','Encima','Sobresal.'][$bv] }}</span>
                                 </div>
                             </label>
                             @endforeach
@@ -1341,7 +1342,7 @@
                                                 hover:border-brand-300 hover:bg-slate-50
                                                 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700">
                                         <span class="block font-bold text-sm">{{ $val }}</span>
-                                        <span class="block text-[9px] leading-tight mt-0.5">{{ $barsLabels[$val] }}</span>
+                                        <span class="block text-[10px] leading-tight mt-0.5">{{ $barsLabels[$val] }}</span>
                                     </div>
                                 </label>
                                 @endfor
@@ -1427,7 +1428,8 @@
                 <div class="form-group">
                     <label class="form-label">Observaciones clínicas del evaluador</label>
                     <textarea name="observations" rows="5" class="textarea"
-                        placeholder="Describe hallazgos relevantes, conductas observadas, aspectos a destacar o señales de alerta…">{{ $isEdit ? $existing->observations : '' }}</textarea>
+                        placeholder="Describe hallazgos relevantes, conductas observadas, aspectos a destacar o señales de alerta…">{{ old('observations', $isEdit ? $existing->observations : '') }}</textarea>
+                    @error('observations') <p class="form-error">{{ $message }}</p> @enderror
                     <p class="form-hint">Estas observaciones formarán parte del perfil psicológico del candidato.</p>
                 </div>
             </div>

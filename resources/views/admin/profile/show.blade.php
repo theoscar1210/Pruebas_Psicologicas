@@ -337,6 +337,7 @@
                                 <option value="apto_con_reservas" {{ old('recommendation') === 'apto_con_reservas' ? 'selected' : '' }}>APTO CON RESERVAS</option>
                                 <option value="no_apto"           {{ old('recommendation') === 'no_apto'           ? 'selected' : '' }}>NO APTO</option>
                             </select>
+                            @error('recommendation') <p class="form-error">{{ $message }}</p> @enderror
                         </div>
                         <div class="form-group">
                             <label class="form-label">Nivel de ajuste al cargo <span class="form-required">*</span></label>
@@ -345,16 +346,19 @@
                                 <option value="medio" {{ old('adjustment_level', $report->adjustment_level) === 'medio' ? 'selected' : '' }}>Medio</option>
                                 <option value="bajo"  {{ old('adjustment_level', $report->adjustment_level) === 'bajo'  ? 'selected' : '' }}>Bajo</option>
                             </select>
+                            @error('adjustment_level') <p class="form-error">{{ $message }}</p> @enderror
                         </div>
                         <div class="form-group">
                             <label class="form-label">Notas de la recomendación</label>
                             <textarea name="recommendation_notes" rows="3" class="textarea"
                                 placeholder="Justificación de la decisión, condiciones especiales…">{{ old('recommendation_notes') }}</textarea>
+                            @error('recommendation_notes') <p class="form-error">{{ $message }}</p> @enderror
                         </div>
                         <div class="form-group">
                             <label class="form-label">Resumen narrativo del perfil</label>
                             <textarea name="summary" rows="4" class="textarea"
                                 placeholder="Síntesis cualitativa del candidato para el área de RRHH…">{{ old('summary') }}</textarea>
+                            @error('summary') <p class="form-error">{{ $message }}</p> @enderror
                         </div>
                         <button type="submit" class="btn-primary w-full justify-center">
                             Cerrar y emitir recomendación

@@ -20,8 +20,8 @@
             <tr>
                 <th>Prueba</th>
                 <th class="text-center">Preguntas</th>
-                <th class="text-center">Tiempo</th>
-                <th class="text-center">Aprobación</th>
+                <th class="text-center hidden md:table-cell">Tiempo</th>
+                <th class="text-center hidden md:table-cell">Aprobación</th>
                 <th class="text-center">Estado</th>
                 <th class="text-right">Acciones</th>
             </tr>
@@ -55,10 +55,10 @@
                         </span>
                     @endif
                 </td>
-                <td class="text-center text-slate-600 text-sm">
+                <td class="hidden md:table-cell text-center text-slate-600 text-sm">
                     {{ $test->time_limit ? $test->time_limit . ' min' : 'Sin límite' }}
                 </td>
-                <td class="text-center">
+                <td class="hidden md:table-cell text-center">
                     <span class="font-semibold text-sm text-slate-700">{{ $test->passing_score }}%</span>
                 </td>
                 <td class="text-center">

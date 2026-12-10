@@ -14,21 +14,6 @@
 
 @section('content')
 
-@if(session('success'))
-    <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-700 flex items-center gap-2">
-        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-        </svg>
-        {{ session('success') }}
-    </div>
-@endif
-
-@if(session('error'))
-    <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
-        {{ session('error') }}
-    </div>
-@endif
-
 {{-- Filtros --}}
 <form method="GET" class="card mb-4">
     <div class="card-body py-3">
@@ -65,7 +50,7 @@
                 <th>Correo electrónico</th>
                 <th class="text-center">Rol</th>
                 <th class="text-center">Estado</th>
-                <th class="text-center">2FA</th>
+                <th class="text-center hidden md:table-cell">2FA</th>
                 <th class="text-right">Acciones</th>
             </tr>
         </thead>
@@ -110,7 +95,7 @@
                         <span class="badge-neutral">Inactivo</span>
                     @endif
                 </td>
-                <td class="text-center">
+                <td class="hidden md:table-cell text-center">
                     @if($user->hasTwoFactor())
                         <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100" title="2FA activo">
                             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">

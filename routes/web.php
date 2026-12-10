@@ -71,7 +71,7 @@ Route::middleware(['auth', 'two-factor'])->prefix('admin')->name('admin.')->grou
     // ── Admin + Psicólogo: configuración de cargos y pruebas ─────────────────
     Route::middleware('role:admin,psicologo')->group(function () {
 
-        Route::resource('positions', PositionController::class);
+        Route::resource('positions', PositionController::class)->except(['show']);
 
         Route::resource('tests', TestController::class);
         Route::prefix('tests/{test}')->name('tests.')->group(function () {

@@ -45,10 +45,10 @@ class TestController extends Controller
             ->with('success', "Prueba '{$test->name}' creada. Ahora agrega las preguntas.");
     }
 
-    public function show(Test $test): View
+    public function show(Test $test): RedirectResponse
     {
-        $test->load(['questions.options', 'positions', 'createdBy']);
-        return view('admin.tests.show', compact('test'));
+        // No existe vista de detalle: la gestión de la prueba se hace en su listado de preguntas
+        return redirect()->route('admin.tests.questions.index', $test);
     }
 
     public function edit(Test $test): View

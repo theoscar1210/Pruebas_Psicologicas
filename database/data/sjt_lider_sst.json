@@ -1,0 +1,252 @@
+{
+  "prueba": {
+    "codigo": "SJT-LSST-01",
+    "nombre": "Prueba de Juicio Situacional - Líder SG-SST",
+    "version": "2.0",
+    "contexto": "Club social y deportivo privado: mesa y bar, cocina, mantenimiento, aseo, camareras, botones, área administrativa, deportes, recreación, enfermería, piscina, salvavidas y jardinería.",
+    "instrucciones": "Lea cada situación y elija la opción que mejor describe lo que usted haría realmente. No hay tiempo límite por pregunta.",
+    "escala": { "min_item": 0, "max_item": 3, "min_total": 0, "max_total": 60 }
+  },
+  "items": [
+    {
+      "id": 1,
+      "dimension": "Apego a normas e integridad ética",
+      "escenario": "Mantenimiento. Mañana la ARL hace la visita de verificación de estándares mínimos. Usted descubre que las inspecciones mensuales de extintores y botiquines de los últimos 3 meses no quedaron registradas. El jefe de mantenimiento asegura que sí las hizo y propone diligenciar hoy los formatos con las fechas en que se hicieron.",
+      "opciones": [
+        { "letra": "A", "texto": "Pedir que se aplace la visita de la ARL unos días para organizar bien la documentación.", "puntaje": 1 },
+        { "letra": "B", "texto": "No diligenciar nada y, en la visita, informar que no hay evidencia para que quede la no conformidad.", "puntaje": 2 },
+        { "letra": "C", "texto": "No permitir fechas retroactivas. Hacer hoy una inspección real con la fecha actual, reunir otras evidencias (órdenes de recarga del proveedor, fotos) y presentar la brecha con un plan de acción.", "puntaje": 3 },
+        { "letra": "D", "texto": "Permitir que diligencie los formatos con las fechas reales de ejecución, porque las inspecciones sí se hicieron y solo falta el soporte.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción C rechaza la falsificación y además gestiona la brecha con evidencia real, una inspección actual y un plan de mejora, como espera la Resolución 0312 de 2019. La D mide si el candidato justifica una falsificación porque el hecho sí ocurrió, una racionalización muy común. La B cumple la norma pero no hace nada para corregir la brecha, y la A solo aplaza el problema."
+    },
+    {
+      "id": 2,
+      "dimension": "Apego a normas e integridad ética",
+      "escenario": "Cocina. Durante un banquete, un auxiliar de cocina se quema el antebrazo con aceite caliente y recibe 3 días de incapacidad. El gerente del club le pide que el caso se maneje por la EPS como enfermedad común, porque el informe trimestral a la junta directiva destaca «cero accidentes» y eso pesa en su evaluación.",
+      "opciones": [
+        { "letra": "A", "texto": "Explicarle al gerente el riesgo legal y dejar que él decida, porque es el responsable del club.", "puntaje": 1 },
+        { "letra": "B", "texto": "Reportar el accidente a la ARL dentro del plazo legal (2 días hábiles), explicarle al gerente las consecuencias y proponer que el informe a la junta mida la gestión preventiva y no solo la ausencia de accidentes.", "puntaje": 3 },
+        { "letra": "C", "texto": "Registrarlo internamente como incidente sin pérdida de días y hacer seguimiento personal al auxiliar para que no le falte nada.", "puntaje": 0 },
+        { "letra": "D", "texto": "Reportar a la ARL e informar por escrito a la junta directiva que el gerente intentó encubrir el accidente.", "puntaje": 2 }
+      ],
+      "justificacion_psicometrica": "La opción B cumple la obligación de reportar a la ARL y además corrige la causa del problema: un indicador que premia el subregistro. Muestra pensamiento sistémico. La D cumple la norma pero escala el conflicto ante la junta sin intentar resolverlo primero. La C es encubrimiento disfrazado de cuidado al trabajador, y la A le traslada al gerente una obligación que es indelegable."
+    },
+    {
+      "id": 3,
+      "dimension": "Apego a normas e integridad ética",
+      "escenario": "Compras de dotación. El proveedor de calzado antideslizante para cocina y uniformes le ofrece un fin de semana en un hotel con su familia si su propuesta resulta escogida. El calzado cumple la ficha técnica y el precio es parecido al de los demás oferentes.",
+      "opciones": [
+        { "letra": "A", "texto": "Rechazar el ofrecimiento y sacar al proveedor del proceso de inmediato.", "puntaje": 2 },
+        { "letra": "B", "texto": "Aceptar, porque el producto cumple y el ofrecimiento no cambia una decisión que es técnica.", "puntaje": 0 },
+        { "letra": "C", "texto": "Rechazar el ofrecimiento sin comentarlo con nadie y seguir la evaluación normalmente.", "puntaje": 1 },
+        { "letra": "D", "texto": "Rechazar el ofrecimiento, informar por escrito a la gerencia o a compras según la política de conflicto de interés, y dejar documentada la selección con criterios técnicos.", "puntaje": 3 }
+      ],
+      "justificacion_psicometrica": "La opción D combina la integridad personal con transparencia institucional: informa el conflicto de interés y deja trazable la decisión técnica. La C es íntegra pero no deja registro, así que el club sigue expuesto. La A es una sanción desproporcionada que puede excluir el mejor producto, y la B normaliza el soborno con un argumento técnico."
+    },
+    {
+      "id": 4,
+      "dimension": "Apego a normas e integridad ética",
+      "escenario": "Jardinería. Un jardinero sufre un golpe de calor mientras poda al mediodía y lo atienden en la enfermería del club. Al revisar, usted se da cuenta de que la matriz de peligros que usted mismo actualizó no incluye la exposición a calor y radiación solar de jardineros, piscineros y salvavidas. Nadie más lo ha notado.",
+      "opciones": [
+        { "letra": "A", "texto": "Reconocer el error ante la gerencia y el COPASST, actualizar la matriz de inmediato y registrar en la investigación que una de las causas fue no haber identificado el peligro.", "puntaje": 3 },
+        { "letra": "B", "texto": "Actualizar la matriz y centrar la investigación en que el jardinero no se hidrató lo suficiente, que también fue una causa real.", "puntaje": 0 },
+        { "letra": "C", "texto": "Actualizar la matriz y poner la omisión en el informe de investigación, sin comunicarlo directamente a la gerencia.", "puntaje": 2 },
+        { "letra": "D", "texto": "Incluir el peligro en la próxima revisión anual de la matriz, con un análisis más completo, y mientras tanto dar una charla sobre hidratación.", "puntaje": 1 }
+      ],
+      "justificacion_psicometrica": "Este ítem mide la integridad frente al error propio, que es su forma más exigente. La opción A reconoce la falla del sistema de gestión, la corrige de inmediato y fortalece la confianza del COPASST. La B le traslada la culpa al trabajador usando una verdad parcial, una señal de alerta importante. La C es honesta pero evita rendir cuentas directamente, y la D deja sin control un peligro que afecta a varias áreas al aire libre."
+    },
+    {
+      "id": 5,
+      "dimension": "Apego a normas e integridad ética",
+      "escenario": "Jardinería y eventos. Un jardinero debe podar una palmera de 9 metros junto al salón donde a las 4 p. m. empieza un matrimonio. El jefe de mantenimiento, que es el coordinador de trabajo en alturas, le pide que firme ya el permiso porque «ya revisó el equipo» de palabra y el tiempo no alcanza.",
+      "opciones": [
+        { "letra": "A", "texto": "No firmar hasta revisar usted mismo todo el equipo y el punto de anclaje, aunque la poda no se termine antes del evento.", "puntaje": 2 },
+        { "letra": "B", "texto": "Firmar, porque el coordinador es la persona competente según la norma y el evento no se puede retrasar.", "puntaje": 0 },
+        { "letra": "C", "texto": "Revisar de inmediato con el coordinador los puntos críticos de la lista de chequeo (arnés, anclaje, plan de rescate y aislamiento del área bajo la palmera) y firmar solo cuando la lista esté diligenciada y firmada.", "puntaje": 3 },
+        { "letra": "D", "texto": "Pedirle al jefe de mantenimiento que firme él, porque usted no hizo la inspección.", "puntaje": 1 }
+      ],
+      "justificacion_psicometrica": "La opción C respeta la Resolución 4272 de 2021: no firma sin evidencia escrita de la inspección y del plan de rescate, y a la vez es ágil porque se apoya en el rol del coordinador. También protege a los invitados al aislar el área. La A es correcta en el fondo pero ineficiente. La B firma un documento sin verificarlo, lo que la convierte en una certificación falsa, y la D evade la responsabilidad."
+    },
+    {
+      "id": 6,
+      "dimension": "Toma de decisiones bajo presión",
+      "escenario": "Cocina. Esta noche hay un banquete para 300 invitados. La guarda de seguridad de la tajadora industrial está rota y el repuesto llega en 2 días. El chef ejecutivo propone que la use solo el cocinero más experimentado, «con cuidado».",
+      "opciones": [
+        { "letra": "A", "texto": "Autorizarlo con supervisión permanente del chef, porque el cocinero conoce muy bien el equipo.", "puntaje": 0 },
+        { "letra": "B", "texto": "Bloquear y etiquetar la tajadora, y buscar alternativas con el chef y compras: producto ya porcionado por el proveedor, préstamo o alquiler de un equipo, o ajustes al menú.", "puntaje": 3 },
+        { "letra": "C", "texto": "Bloquear la tajadora y avisarle a la gerencia que el banquete se verá afectado hasta que llegue el repuesto.", "puntaje": 2 },
+        { "letra": "D", "texto": "Pasarle la decisión al gerente del club para que defina si se asume el riesgo por el banquete.", "puntaje": 1 }
+      ],
+      "justificacion_psicometrica": "La opción B elimina la exposición al peligro con bloqueo y etiquetado y al mismo tiempo protege el servicio buscando alternativas. Es el equilibrio que define el rol. La C es segura pero renuncia a resolver el problema operativo. La A reemplaza un control de ingeniería por la experiencia del trabajador, un error típico de sesgo de confianza, y la D delega una decisión técnica que le corresponde al líder SST."
+    },
+    {
+      "id": 7,
+      "dimension": "Toma de decisiones bajo presión",
+      "escenario": "Piscina. Es festivo y la piscina está llena de socios y niños. Un salvavidas lleva 9 horas de turno bajo el sol porque su relevo no llegó. El coordinador de deportes le pide que siga hasta el cierre, 3 horas más. El salvavidas dice que se siente bien.",
+      "opciones": [
+        { "letra": "A", "texto": "Dejar que el salvavidas decida, porque él conoce su estado y es un profesional.", "puntaje": 1 },
+        { "letra": "B", "texto": "No dejarlo seguir y cerrar la piscina por el resto del día.", "puntaje": 2 },
+        { "letra": "C", "texto": "Dejarlo seguir con hidratación permanente y pausas de 10 minutos cada hora.", "puntaje": 0 },
+        { "letra": "D", "texto": "No dejarlo seguir. Cerrar la piscina temporalmente mientras se consigue un salvavidas certificado de relevo, explicarles el motivo a los socios y revisar la programación para que siempre haya relevos previstos.", "puntaje": 3 }
+      ],
+      "justificacion_psicometrica": "La opción D detiene el riesgo de que la fatiga y el calor afecten la vigilancia, ofrece una salida para reabrir y corrige la programación que causó la situación. La Ley 1209 de 2008 exige vigilancia efectiva por salvavidas. La C da una falsa sensación de control: las pausas dejan la piscina sin vigilancia y no compensan la fatiga. La A ignora que la autopercepción de fatiga es poco confiable, y la B es correcta pero no busca ninguna solución."
+    },
+    {
+      "id": 8,
+      "dimension": "Toma de decisiones bajo presión",
+      "escenario": "Recreación. Es la clausura de las vacaciones recreativas: 150 niños y sus padres están en la cancha principal. Se pronostica tormenta eléctrica. La coordinadora de recreación y el gerente no quieren suspender la presentación final, que los socios llevan semanas esperando.",
+      "opciones": [
+        { "letra": "A", "texto": "Activar el protocolo de tormentas: vigilar los rayos, definir un criterio de suspensión, dejar listo con los recreacionistas el traslado al salón cubierto (rutas y conteo de niños por grupo) y trasladar sin discusión cuando se cumpla el criterio.", "puntaje": 3 },
+        { "letra": "B", "texto": "Suspender la clausura y enviar a todos a casa de inmediato, aunque el cielo todavía esté despejado.", "puntaje": 2 },
+        { "letra": "C", "texto": "Dejar que la coordinadora de recreación decida, porque el evento es de su área.", "puntaje": 1 },
+        { "letra": "D", "texto": "Seguir con la clausura, pero acortar el programa para terminar antes de que llegue la tormenta.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción A muestra decisión basada en criterios definidos con anticipación, lo que evita negociar bajo presión cuando llega el riesgo, y prepara una evacuación ordenada de niños, que es la población más vulnerable. La B es segura pero reacciona de más ante un pronóstico. La C delega una decisión de seguridad, y la D apuesta a ganarle a la tormenta con 150 niños en campo abierto."
+    },
+    {
+      "id": 9,
+      "dimension": "Toma de decisiones bajo presión",
+      "escenario": "Mantenimiento. Hay que lavar el tanque de reserva de agua potable del club, que es un espacio confinado. El detector de gases tiene la calibración vencida hace una semana. El jefe de mantenimiento dice que «marca bien» y la gerencia presiona porque este fin de semana hay un torneo con 400 asistentes.",
+      "opciones": [
+        { "letra": "A", "texto": "Suspender el lavado hasta tener un equipo calibrado, sin importar cuánto se retrase.", "puntaje": 2 },
+        { "letra": "B", "texto": "Autorizar la entrada con el equipo vencido, pero con ventilación forzada adicional y un vigía permanente.", "puntaje": 0 },
+        { "letra": "C", "texto": "Pedirle concepto a la ARL y esperar su respuesta antes de decidir.", "puntaje": 1 },
+        { "letra": "D", "texto": "No autorizar la entrada con ese equipo. Conseguir ya un detector calibrado (alquilado o prestado por la ARL) y mientras tanto avanzar con lo que se hace fuera del tanque: vaciado, aislamiento, ventilación y permiso.", "puntaje": 3 }
+      ],
+      "justificacion_psicometrica": "La opción D cumple la Resolución 0491 de 2020, que exige mediciones con un equipo confiable antes de entrar a un espacio confinado, y reduce el retraso haciendo en paralelo las tareas previas. La B pone controles complementarios en lugar de la medición, que es indispensable porque las atmósferas peligrosas no se detectan con los sentidos. La A es correcta pero pasiva frente al problema operativo, y la C posterga una decisión que el líder SST debe tomar."
+    },
+    {
+      "id": 10,
+      "dimension": "Toma de decisiones bajo presión",
+      "escenario": "Eventos. Hay una excavación abierta para reparar la red de riego, cerca del jardín donde esta noche se celebra la boda de la hija de un miembro de la junta directiva. El presidente de la junta le pide retirar el cerramiento y la señalización porque «dañan las fotos».",
+      "opciones": [
+        { "letra": "A", "texto": "Retirarlos durante la boda y poner a un trabajador a vigilar que nadie se acerque a la excavación.", "puntaje": 0 },
+        { "letra": "B", "texto": "Mantener una protección física y proponer con eventos y mantenimiento una alternativa que cumpla y se vea bien: tapar la excavación con una cubierta resistente, usar un cerramiento decorado o reubicar el montaje.", "puntaje": 3 },
+        { "letra": "C", "texto": "Explicarle al presidente que la norma no permite retirarlos y dejarlos como están.", "puntaje": 2 },
+        { "letra": "D", "texto": "Decirle al presidente que lo va a consultar con el COPASST antes de decidir.", "puntaje": 1 }
+      ],
+      "justificacion_psicometrica": "La opción B mantiene el control físico y atiende la preocupación legítima del presidente con una solución estética. Muestra influencia hacia arriba sin ceder en lo que no se negocia. La A cambia una barrera física por vigilancia humana durante un evento nocturno con invitados, un control mucho más débil. La C es correcta pero no le da al presidente ninguna salida, y la D se apoya en el COPASST para no asumir la decisión."
+    },
+    {
+      "id": 11,
+      "dimension": "Comunicación asertiva e influencia",
+      "escenario": "Piscina. Los piscineros más antiguos se niegan a usar careta, guantes y delantal cuando manipulan cloro y ácido muriático: «Llevamos 15 años haciéndolo así y nunca nos ha pasado nada».",
+      "opciones": [
+        { "letra": "A", "texto": "Aplicar el reglamento: suspender a quien no use los elementos de protección e informar a talento humano para el proceso disciplinario.", "puntaje": 2 },
+        { "letra": "B", "texto": "Pedirle al jefe de mantenimiento que les exija el uso, porque él tiene autoridad directa sobre ellos.", "puntaje": 1 },
+        { "letra": "C", "texto": "Reunirse con el piscinero más antiguo, reconocer su experiencia, escuchar qué les incomoda de los elementos y hacerlos partícipes de escoger los más cómodos, dejando claro que sin protección no se manipulan químicos.", "puntaje": 3 },
+        { "letra": "D", "texto": "Dejarlos trabajar como siempre esta semana y empezar a exigir los elementos desde la próxima, después de una capacitación.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción C usa al líder informal del grupo y la participación de los trabajadores para reducir la resistencia, sin negociar el límite de seguridad. Es asertividad: firme en lo que no se negocia y flexible en la forma. La A cumple pero genera resistencia pasiva y no cambia la cultura. La B delega la influencia, y la D permite seguir expuestos a quemaduras químicas y salpicaduras en los ojos."
+    },
+    {
+      "id": 12,
+      "dimension": "Comunicación asertiva e influencia",
+      "escenario": "Cocina. Las mediciones de estrés térmico en la cocina superan los valores permitidos. Usted propone mejorar el sistema de extracción y ventilación, pero la junta directiva rechaza el presupuesto por costoso.",
+      "opciones": [
+        { "letra": "A", "texto": "Presentar un caso de negocio: costos de ausentismo y rotación de cocineros, posibles sanciones, los resultados de las mediciones y una propuesta por fases.", "puntaje": 3 },
+        { "letra": "B", "texto": "Enviar una comunicación formal que cite la obligación legal del empleador y deje constancia de que la junta asume la responsabilidad.", "puntaje": 2 },
+        { "letra": "C", "texto": "Pedirle a la ARL que respalde la recomendación y esperar su concepto para volver a presentarla.", "puntaje": 1 },
+        { "letra": "D", "texto": "Aceptar la decisión y compensar con hidratación, pausas y uniformes más frescos, que son medidas más baratas y también reducen la exposición.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción A le habla a la junta en su propio idioma (costo, riesgo, retorno) y facilita la aprobación con una propuesta por fases. Es negociación basada en intereses. La B protege al profesional pero tensiona la relación sin resolver la exposición. La D va contra la jerarquía de controles del Decreto 1072 de 2015, porque cambia un control de ingeniería por medidas administrativas, y revela poco criterio técnico."
+    },
+    {
+      "id": 13,
+      "dimension": "Comunicación asertiva e influencia",
+      "escenario": "Camareras. Usted implementa la regla de voltear y levantar colchones siempre entre dos camareras. Delante del equipo, el ama de llaves dice: «No le hagan caso, con 40 habitaciones por arreglar no hay tiempo para eso».",
+      "opciones": [
+        { "letra": "A", "texto": "Informar al gerente para que hable con el ama de llaves.", "puntaje": 1 },
+        { "letra": "B", "texto": "No confrontarla en público, dejar el tema por ese día y retomarlo en la próxima capacitación general.", "puntaje": 0 },
+        { "letra": "C", "texto": "Responderle en ese momento, frente al equipo, explicando que la regla es obligatoria.", "puntaje": 2 },
+        { "letra": "D", "texto": "Sostener la regla en ese momento, de forma breve y serena. Después reunirse en privado con el ama de llaves, entender la carga real de habitaciones y acordar ajustes, como organizar las parejas por pasillo, que ella misma promueva.", "puntaje": 3 }
+      ],
+      "justificacion_psicometrica": "La opción D separa dos momentos: mantener la regla en público sin pelear y resolver el conflicto en privado atendiendo la causa real, que es la carga de trabajo. Así convierte a la opositora en aliada. La C mantiene la regla pero confronta en público y arriesga una lucha de poder. La B evita el conflicto a costa de dejar a las camareras expuestas a lesiones de espalda, y la A delega su autoridad, lo que la debilita frente al equipo."
+    },
+    {
+      "id": 14,
+      "dimension": "Comunicación asertiva e influencia",
+      "escenario": "Mesa y bar. La batería de riesgo psicosocial muestra riesgo muy alto en «demandas emocionales» y «jornada de trabajo» en el área de mesa y bar. El jefe de alimentos y bebidas se pone a la defensiva: dice que su personal «se queja de todo» y que los resultados no son confiables.",
+      "opciones": [
+        { "letra": "A", "texto": "Mostrarle la validez técnica del instrumento y la obligación legal de intervenir, y pedirle que firme el plan de intervención.", "puntaje": 2 },
+        { "letra": "B", "texto": "Presentarle los resultados agregados y sin acusarlo, centrarse en las condiciones de trabajo (turnos de eventos, trato con socios) y no en su persona, e invitarlo a construir el plan con su equipo.", "puntaje": 3 },
+        { "letra": "C", "texto": "Remitir el caso al comité de convivencia laboral para que lo gestione.", "puntaje": 1 },
+        { "letra": "D", "texto": "Mostrarle los resultados de los bartenders del turno nocturno, que son 3 personas, para que identifique dónde está el problema.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción B baja la actitud defensiva del jefe al centrarse en las condiciones y no en su persona, y logra su compromiso al hacerlo partícipe del plan. Es lo que pide la Resolución 2764 de 2022 para la intervención. La A tiene razón técnica pero aumenta la resistencia. La C manda el caso a un comité que no corresponde, porque el comité de convivencia atiende acoso laboral. La D rompe el anonimato y la reserva de la información y expone a los trabajadores a represalias."
+    },
+    {
+      "id": 15,
+      "dimension": "Comunicación asertiva e influencia",
+      "escenario": "Mesa y bar, botones. Un socio influyente grita y humilla con frecuencia a meseros y botones. Varios trabajadores le han contado a usted que se sienten afectados, pero el gerente responde que «el socio siempre tiene la razón».",
+      "opciones": [
+        { "letra": "A", "texto": "Recomendar que se turnen para atender a ese socio y así repartir la carga, sin escalar el tema para no afectar la relación con él.", "puntaje": 0 },
+        { "letra": "B", "texto": "Remitir el caso al comité de convivencia laboral para que lo gestione.", "puntaje": 1 },
+        { "letra": "C", "texto": "Documentar los hechos con los trabajadores afectados, presentarle al gerente el caso como riesgo psicosocial con evidencias, proponer un protocolo de trato a colaboradores que la junta pueda aplicar a los socios, y dar apoyo a los afectados.", "puntaje": 3 },
+        { "letra": "D", "texto": "Enviarle al gerente una comunicación formal exigiendo que se sancione al socio y dejando constancia de la responsabilidad del club si no actúa.", "puntaje": 2 }
+      ],
+      "justificacion_psicometrica": "La opción C trata el maltrato de un cliente como lo que es, un factor de riesgo psicosocial que el empleador debe controlar, y lo hace con evidencias y una propuesta institucional que la junta puede aplicar sin depender de la voluntad del gerente. La D es firme pero solo deja constancia, sin construir una solución. La B lo envía a un comité que atiende conflictos entre trabajadores, no con socios. La A normaliza el maltrato y lo reparte entre más personas."
+    },
+    {
+      "id": 16,
+      "dimension": "Atención al detalle y rigor analítico",
+      "escenario": "Área administrativa. Una auxiliar administrativa se cae al subirse a una silla con ruedas para bajar cajas del archivo. El informe preliminar de su jefe concluye: «Acto inseguro: la trabajadora no tuvo cuidado».",
+      "opciones": [
+        { "letra": "A", "texto": "Rechazar el informe y escribir usted mismo uno nuevo con la metodología adecuada.", "puntaje": 2 },
+        { "letra": "B", "texto": "Conformar el equipo investigador que exige la norma (Resolución 1401 de 2007), aplicar árbol de causas o 5 porqués y revisar por qué no había escalera y cómo está organizado el archivo antes de concluir.", "puntaje": 3 },
+        { "letra": "C", "texto": "Aceptar el informe y complementarlo con una charla al personal administrativo sobre el uso de sillas.", "puntaje": 1 },
+        { "letra": "D", "texto": "Aceptar la conclusión, porque el jefe conoce el área, y hacer un llamado de atención para reforzar la disciplina.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción B aplica la Resolución 1401 de 2007, tanto en quiénes deben investigar como en la metodología, y busca las causas básicas (falta de escalera, almacenamiento en altura, presión de tiempo) en lugar de quedarse en la conducta de la trabajadora. La A tiene el rigor técnico pero excluye al equipo que la norma exige. La C se queda en la causa inmediata, y la D culpa a la trabajadora, lo que hace que el evento se repita y que se reporte menos."
+    },
+    {
+      "id": 17,
+      "dimension": "Atención al detalle y rigor analítico",
+      "escenario": "Salvavidas. Para la temporada de vacaciones, una empresa temporal envió salvavidas. Revisando sus soportes, usted nota que 3 certificados de salvavidas tienen el mismo número de registro y fechas que no cuadran. La temporada empieza mañana y talento humano ya los aprobó.",
+      "opciones": [
+        { "letra": "A", "texto": "Verificar la autenticidad con la entidad que los emitió, no asignar a esos 3 a vigilancia acuática mientras se confirma, pedirle reemplazos a la temporal y revisar el resto de los soportes.", "puntaje": 3 },
+        { "letra": "B", "texto": "Rechazar a todo el personal enviado por la empresa temporal hasta que aclare la situación.", "puntaje": 2 },
+        { "letra": "C", "texto": "Pedirle a la empresa temporal que vuelva a enviar los certificados correctos.", "puntaje": 1 },
+        { "letra": "D", "texto": "Como talento humano ya los aprobó, dejarlos trabajar y anotar la inconsistencia para la próxima auditoría.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción A muestra un buen ojo para detectar anomalías y una respuesta proporcional: verifica en la fuente, controla el riesgo solo en las personas afectadas, asegura la cobertura de la temporada y amplía la revisión por si hay más casos. La B es desproporcionada y deja la piscina sin vigilancia. La C confía en la misma fuente que entregó documentos dudosos. La D se apoya en la aprobación de otra área y pone la vida de los bañistas en manos de personas que quizás no están certificadas."
+    },
+    {
+      "id": 18,
+      "dimension": "Atención al detalle y rigor analítico",
+      "escenario": "Enfermería. La frecuencia de accidentes de trabajo bajó 40% este semestre, pero en la enfermería del club aumentaron las atenciones a colaboradores por dolor de espalda y hombro, sobre todo de camareras y meseros. La gerencia quiere presentarle el resultado a la junta como un logro.",
+      "opciones": [
+        { "letra": "A", "texto": "Reportar el indicador positivo como se pidió y analizar los datos de enfermería en el informe anual.", "puntaje": 1 },
+        { "letra": "B", "texto": "Presentar el logro para mantener la motivación; las atenciones en enfermería no son accidentes de trabajo y no afectan el indicador.", "puntaje": 0 },
+        { "letra": "C", "texto": "Antes de presentar, cruzar los datos: buscar posible subregistro de accidentes y patrones por área y tarea en las atenciones de enfermería, y presentarle a la gerencia el análisis completo.", "puntaje": 3 },
+        { "letra": "D", "texto": "Avisarle a la gerencia que el indicador puede no ser confiable y sugerir que no se presente todavía.", "puntaje": 2 }
+      ],
+      "justificacion_psicometrica": "La opción C muestra pensamiento analítico: ve que los datos se contradicen, plantea una hipótesis (subregistro o desórdenes musculoesqueléticos en formación) y la comprueba antes de concluir. La D detecta el problema pero no lo analiza. La A aplaza el análisis, y la B ignora un posible subregistro y un riesgo biomecánico evidente en camareras y meseros."
+    },
+    {
+      "id": 19,
+      "dimension": "Atención al detalle y rigor analítico",
+      "escenario": "Piscina. Al revisar los registros diarios de inspección del equipo de rescate de la piscina (aro salvavidas, tabla espinal, botiquín), usted ve que en 8 de los últimos 10 días aparecen diligenciados a la misma hora, con la misma letra y siempre como «conforme». No ha habido emergencias.",
+      "opciones": [
+        { "letra": "A", "texto": "Reportarle a la gerencia una posible falsificación y pedir sanción para los responsables.", "puntaje": 2 },
+        { "letra": "B", "texto": "Recordar en la próxima capacitación la importancia de diligenciar bien los registros.", "puntaje": 1 },
+        { "letra": "C", "texto": "Como no ha habido emergencias, archivar el hallazgo y enfocarse en las áreas con más accidentes.", "puntaje": 0 },
+        { "letra": "D", "texto": "Revisar en persona el estado real del equipo de rescate, entrevistar a salvavidas y piscineros para entender por qué pasa (formato, tiempo, quién es responsable) y corregir esa causa con un control de verificación.", "puntaje": 3 }
+      ],
+      "justificacion_psicometrica": "La opción D comprueba primero que el equipo de rescate realmente funcione, porque eso es lo que está en riesgo, y luego busca la causa de fondo del problema documental antes de sancionar. La A detecta la anomalía pero salta a la sanción sin entender por qué ocurre ni verificar el equipo. La B da una respuesta genérica a un problema específico, y la C confunde no haber tenido emergencias con estar preparado para atenderlas, un sesgo de resultado."
+    },
+    {
+      "id": 20,
+      "dimension": "Atención al detalle y rigor analítico",
+      "escenario": "Aseo. Revisando el procedimiento de limpieza de baños y vestieres, usted encuentra que indica «mezclar el desengrasante con hipoclorito para mayor efectividad». La ficha de datos de seguridad del desengrasante dice que es incompatible con el hipoclorito.",
+      "opciones": [
+        { "letra": "A", "texto": "Verificar en campo qué mezclas se están haciendo realmente, revisar las fichas de seguridad de todos los productos de aseo y piscina, corregir el procedimiento y el etiquetado, y capacitar al personal de aseo.", "puntaje": 3 },
+        { "letra": "B", "texto": "Corregir el procedimiento según la ficha de datos de seguridad y publicarlo.", "puntaje": 2 },
+        { "letra": "C", "texto": "Comunicarle la diferencia a la jefe de aseo para que ella decida qué hacer.", "puntaje": 1 },
+        { "letra": "D", "texto": "Dejar el procedimiento como está, porque el personal ya está habituado y nadie se ha intoxicado.", "puntaje": 0 }
+      ],
+      "justificacion_psicometrica": "La opción A va más allá del documento: verifica qué pasa en la práctica, revisa si el mismo error existe con otros productos y asegura que el cambio llegue al personal, como exige el Sistema Globalmente Armonizado (Decreto 1496 de 2018). La B corrige el papel pero no verifica la práctica ni capacita. La C delega un criterio técnico de seguridad química, y la D normaliza una mezcla que puede liberar gases tóxicos en espacios cerrados."
+    }
+  ]
+}

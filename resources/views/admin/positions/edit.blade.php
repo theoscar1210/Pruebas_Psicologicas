@@ -21,8 +21,9 @@
 
                 <div class="form-group">
                     <label class="form-label">Descripción</label>
-                    <textarea name="description" rows="3"
-                              class="textarea">{{ old('description', $position->description) }}</textarea>
+                    <textarea name="description" rows="3" maxlength="500"
+                              class="textarea @error('description') input-error @enderror">{{ old('description', $position->description) }}</textarea>
+                    @error('description') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
 
                 @if($tests->isNotEmpty())
@@ -46,6 +47,8 @@
                         </label>
                         @endforeach
                     </div>
+                    @error('tests') <p class="form-error">{{ $message }}</p> @enderror
+                    @error('tests.*') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
                 @endif
 

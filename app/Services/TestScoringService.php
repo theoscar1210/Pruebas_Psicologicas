@@ -80,7 +80,8 @@ class TestScoringService
             'big_five' => $this->bigFiveService->calculate($assignment),
             '16pf'     => $this->bigFiveService->calculate($assignment), // 16PF usa misma lógica dimensional
             'raven'    => $this->ravenService->calculate($assignment),
-            default    => null,
+            'sjt_lider_sst' => app(SjtLiderSstScoringService::class)->calculate($assignment),
+            default   => null,
         };
     }
 

@@ -11,9 +11,9 @@
                 <th>Candidato</th>
                 <th>Cargo</th>
                 <th class="text-center">Recomendación</th>
-                <th class="text-center">Ajuste</th>
+                <th class="text-center hidden md:table-cell">Ajuste</th>
                 <th class="text-center">Estado</th>
-                <th class="text-center">Generado</th>
+                <th class="text-center hidden md:table-cell">Generado</th>
                 <th class="text-right">Acciones</th>
             </tr>
         </thead>
@@ -35,7 +35,7 @@
                         <span class="text-slate-300 text-xs">—</span>
                     @endif
                 </td>
-                <td class="text-center">
+                <td class="hidden md:table-cell text-center">
                     @if($report?->adjustment_level)
                         <span class="{{ $report->adjustmentBadgeClass() }} text-xs capitalize">
                             {{ $report->adjustment_level }}
@@ -51,7 +51,7 @@
                         <span class="badge-warning">Borrador</span>
                     @endif
                 </td>
-                <td class="text-center text-xs text-slate-500">
+                <td class="hidden md:table-cell text-center text-xs text-slate-500">
                     {{ $report?->created_at->format('d/m/Y') ?? '—' }}
                 </td>
                 <td class="text-right">

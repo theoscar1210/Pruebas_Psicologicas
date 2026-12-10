@@ -1,0 +1,144 @@
+{
+  "escala": {
+    "codigo": "ELS-CLUB-01",
+    "nombre": "Escala de Liderazgo en Seguridad - Contexto Club",
+    "version": "1.0 (experimental, pendiente de validación)",
+    "modelo": "Modelo de liderazgo de rango completo (transformacional, transaccional y pasivo; Bass y Avolio) aplicado a la seguridad laboral (Barling, Loughlin y Kelloway). Ítems originales escritos para un club social y deportivo.",
+    "contexto": "Club social y deportivo privado: mesa y bar, cocina, mantenimiento, aseo, camareras, botones, área administrativa, deportes, recreación, enfermería, piscina, salvavidas y jardinería.",
+    "instrucciones": "Piense en cómo actúa cuando lidera equipos o es responsable de la seguridad de otras personas. Indique con qué frecuencia actúa como describe cada frase. No hay respuestas correctas ni incorrectas; responda según lo que hace realmente, no según lo que debería hacer.",
+    "formato": "Likert de frecuencia, 5 puntos",
+    "opciones_respuesta": [
+      { "valor": 1, "etiqueta": "Nunca" },
+      { "valor": 2, "etiqueta": "Rara vez" },
+      { "valor": 3, "etiqueta": "A veces" },
+      { "valor": 4, "etiqueta": "Con frecuencia" },
+      { "valor": 5, "etiqueta": "Siempre" }
+    ],
+    "nota_aplicacion": "Los ítems ya están intercalados por factor en el orden de aplicación. No agruparlos por factor al presentarlos al candidato. Para evaluación de desempeño o 360°, los ítems pueden reescribirse en tercera persona (por ejemplo, «Mi jefe usa los elementos de protección…») para que los colaboradores califiquen al líder."
+  },
+  "factores": [
+    {
+      "clave": "EJE",
+      "nombre": "Liderazgo con el ejemplo",
+      "tipo": "transformacional",
+      "descripcion": "Coherencia entre lo que exige y lo que hace. Presencia en las áreas de trabajo.",
+      "alto": "Es un modelo creíble de conducta segura; su autoridad se apoya en el ejemplo.",
+      "bajo": "Riesgo de doble discurso: exige lo que no cumple, lo que resta credibilidad al SG-SST."
+    },
+    {
+      "clave": "INS",
+      "nombre": "Inspiración y sentido",
+      "tipo": "transformacional",
+      "descripcion": "Comunica el porqué de la seguridad y la presenta como un propósito compartido.",
+      "alto": "Moviliza a otros para que adopten la seguridad como propia, no como una imposición.",
+      "bajo": "Comunica normas sin sentido ni propósito; obtiene cumplimiento formal, no compromiso."
+    },
+    {
+      "clave": "CON",
+      "nombre": "Consideración individual",
+      "tipo": "transformacional",
+      "descripcion": "Atiende a las personas: sus condiciones, preocupaciones y necesidades particulares.",
+      "alto": "Genera confianza para que los trabajadores reporten peligros y problemas.",
+      "bajo": "Trata a todos por igual sin considerar diferencias; los trabajadores pueden no confiarle problemas."
+    },
+    {
+      "clave": "PAR",
+      "nombre": "Participación y estímulo",
+      "tipo": "transformacional",
+      "descripcion": "Involucra a los trabajadores en identificar peligros y construir soluciones.",
+      "alto": "Promueve una cultura participativa en la que los trabajadores son parte de la solución.",
+      "bajo": "Diseña las medidas sin consultar a quienes hacen la tarea; aumenta la resistencia al cambio."
+    },
+    {
+      "clave": "SEG",
+      "nombre": "Seguimiento y cumplimiento",
+      "tipo": "transaccional constructivo",
+      "descripcion": "Fija acuerdos claros, verifica su cumplimiento y corrige o reconoce de forma oportuna y justa.",
+      "alto": "Asegura que los compromisos se cumplan en la práctica y no solo en el papel.",
+      "bajo": "Los planes de acción quedan sin cierre; las medidas se diluyen con el tiempo."
+    },
+    {
+      "clave": "PAS",
+      "nombre": "Liderazgo pasivo",
+      "tipo": "pasivo/evitativo (puntaje alto es desfavorable)",
+      "descripcion": "Interviene tarde, delega las decisiones de seguridad o actúa solo cuando lo obliga un tercero.",
+      "alto": "Alerta: tiende a reaccionar después de los incidentes y a ausentarse en las decisiones críticas.",
+      "bajo": "Interviene de forma oportuna y asume las decisiones que le corresponden."
+    },
+    {
+      "clave": "DS",
+      "nombre": "Deseabilidad social (validez)",
+      "tipo": "escala de control",
+      "descripcion": "Detecta respuestas idealizadas que casi nadie puede afirmar con sinceridad. No se interpreta como liderazgo.",
+      "alto": "Las respuestas pueden estar idealizadas; interpretar con cautela y verificar en la entrevista.",
+      "bajo": "No hay indicios de respuestas idealizadas."
+    }
+  ],
+  "calificacion": {
+    "metodo": "Suma simple de los 5 ítems de cada factor (rango 5 a 25). La escala DS tiene 4 ítems (rango 4 a 20). No hay ítems invertidos; el factor PAS se interpreta al revés (alto es desfavorable).",
+    "rangos_por_factor": [
+      { "min": 5, "max": 11, "nivel": "Bajo" },
+      { "min": 12, "max": 18, "nivel": "Medio" },
+      { "min": 19, "max": 25, "nivel": "Alto" }
+    ],
+    "indice_liderazgo_seguridad": {
+      "formula": "EJE + INS + CON + PAR + SEG (rango 25 a 125)",
+      "rangos": [
+        { "min": 25, "max": 74, "nivel": "Bajo" },
+        { "min": 75, "max": 99, "nivel": "Medio" },
+        { "min": 100, "max": 125, "nivel": "Alto" }
+      ],
+      "nota": "En autorreportes de liderazgo los puntajes suelen ser altos (efecto de indulgencia). Por eso el rango Alto empieza en 100 (promedio de 4 por ítem)."
+    },
+    "perfil_esperado_lider_sst": {
+      "EJE": "Alto",
+      "INS": "Medio o alto",
+      "CON": "Alto",
+      "PAR": "Alto",
+      "SEG": "Alto",
+      "PAS": "Bajo"
+    },
+    "alertas": [
+      { "condicion": "PAS >= 15", "mensaje": "Alerta: indicios de liderazgo pasivo (promedio de 3 o más en el factor)." },
+      { "condicion": "EJE <= 14", "mensaje": "Alerta: baja coherencia entre lo que exige y lo que hace." },
+      { "condicion": "DS >= 17", "mensaje": "Validez: posibles respuestas idealizadas; interpretar con cautela." }
+    ],
+    "advertencia": "Rangos provisionales definidos por criterio experto. Deben recalcularse con datos del piloto. Por tratarse de autorreporte, no debe usarse como criterio único de selección."
+  },
+  "items": [
+    { "id": 1, "factor": "EJE", "texto": "Uso los elementos de protección personal cada vez que entro a un área que los exige, aunque sea por pocos minutos." },
+    { "id": 2, "factor": "INS", "texto": "Explico a los trabajadores por qué es importante cada medida de seguridad, no solo qué deben hacer." },
+    { "id": 3, "factor": "CON", "texto": "Me intereso por las condiciones personales que pueden afectar la seguridad de un trabajador, como el cansancio o un problema de salud." },
+    { "id": 4, "factor": "PAR", "texto": "Pido a los trabajadores que propongan soluciones a los peligros de su propia área." },
+    { "id": 5, "factor": "SEG", "texto": "Acuerdo con cada jefe de área metas claras de seguridad y les hago seguimiento." },
+    { "id": 6, "factor": "PAS", "texto": "Espero a que ocurra un incidente para intervenir en un problema de seguridad." },
+    { "id": 7, "factor": "EJE", "texto": "Cumplo las mismas reglas de seguridad que les exijo a los demás." },
+    { "id": 8, "factor": "DS", "texto": "Siempre he tenido la razón en las decisiones que he tomado." },
+    { "id": 9, "factor": "INS", "texto": "Transmito con convicción la idea de que en el club todos podemos volver sanos a casa." },
+    { "id": 10, "factor": "CON", "texto": "Adapto la forma de explicar a cada persona: no le hablo igual a un salvavidas nuevo que a un jardinero con 20 años en el club." },
+    { "id": 11, "factor": "PAR", "texto": "Invito a los trabajadores a cuestionar los procedimientos cuando creen que no funcionan." },
+    { "id": 12, "factor": "SEG", "texto": "Corrijo en el momento una conducta insegura, de forma respetuosa." },
+    { "id": 13, "factor": "PAS", "texto": "Cuando hay presión por un evento, dejo las decisiones de seguridad en manos de otros." },
+    { "id": 14, "factor": "EJE", "texto": "Cuando cometo un error, lo reconozco frente al equipo." },
+    { "id": 15, "factor": "INS", "texto": "Cuento casos reales para que el equipo entienda las consecuencias de un accidente." },
+    { "id": 16, "factor": "CON", "texto": "Escucho con atención cuando un trabajador me cuenta una preocupación, aunque parezca menor." },
+    { "id": 17, "factor": "DS", "texto": "Nunca he dejado pasar una sola conducta insegura." },
+    { "id": 18, "factor": "PAR", "texto": "Incluyo a los trabajadores en las inspecciones y en las investigaciones de incidentes." },
+    { "id": 19, "factor": "SEG", "texto": "Verifico en el sitio que las acciones acordadas se cumplieron, no solo en el papel." },
+    { "id": 20, "factor": "PAS", "texto": "Evito tomar decisiones que puedan molestar a la gerencia o a los socios." },
+    { "id": 21, "factor": "EJE", "texto": "Me ven en las áreas de trabajo, como la cocina, la piscina o el taller de mantenimiento, y no solo en la oficina." },
+    { "id": 22, "factor": "INS", "texto": "Logro que los jefes de área vean la seguridad como parte de la calidad del servicio a los socios." },
+    { "id": 23, "factor": "CON", "texto": "Hago seguimiento al trabajador que tuvo un accidente hasta que se reintegra a su labor." },
+    { "id": 24, "factor": "PAR", "texto": "Cuando un procedimiento no se cumple, primero pregunto por qué antes de exigir." },
+    { "id": 25, "factor": "DS", "texto": "Todos los trabajadores que he dirigido me han respetado." },
+    { "id": 26, "factor": "SEG", "texto": "Dejo claras las consecuencias de no cumplir una medida crítica y las aplico con justicia." },
+    { "id": 27, "factor": "PAS", "texto": "Me demoro en responder cuando un trabajador me pide ayuda con un problema de seguridad." },
+    { "id": 28, "factor": "EJE", "texto": "Mis decisiones son coherentes con lo que digo sobre la seguridad, aun cuando hay presión por el servicio." },
+    { "id": 29, "factor": "INS", "texto": "Hablo de la seguridad como un objetivo de todo el equipo, no como una obligación del área de SST." },
+    { "id": 30, "factor": "CON", "texto": "Reconozco en público a quien reporta un peligro o propone una mejora." },
+    { "id": 31, "factor": "PAR", "texto": "Pruebo con el equipo nuevas formas de hacer las tareas más seguras." },
+    { "id": 32, "factor": "SEG", "texto": "Llevo registro de los compromisos de seguridad y los retomo en la siguiente reunión." },
+    { "id": 33, "factor": "DS", "texto": "Jamás he aplazado una tarea importante." },
+    { "id": 34, "factor": "PAS", "texto": "Solo actúo en temas de seguridad cuando la ARL o una auditoría lo exige." }
+  ]
+}

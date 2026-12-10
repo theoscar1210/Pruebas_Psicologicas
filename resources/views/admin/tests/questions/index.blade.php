@@ -111,6 +111,7 @@
                         <label class="form-label">Puntaje <span class="form-required">*</span></label>
                         <input type="number" name="points" :value="type === 'likert' ? 5 : 3"
                                min="1" max="100" required class="input">
+                        @error('points') <p class="form-error">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
@@ -139,13 +140,13 @@
                     <template x-if="type === 'multiple_choice'">
                         <div class="space-y-2">
                             <template x-for="(opt, i) in options" :key="i">
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <input type="text" :name="`options[${i}][text]`" x-model="opt.text"
                                            placeholder="Texto de la opción"
-                                           class="flex-1 border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-400">
+                                           class="flex-1 min-w-0 basis-40 border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-400">
                                     <input type="number" :name="`options[${i}][value]`" x-model="opt.value"
                                            placeholder="Pts" step="0.5" min="0"
-                                           class="w-16 border border-slate-200 rounded-lg px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-400">
+                                           class="w-16 flex-shrink-0 border border-slate-200 rounded-lg px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-400">
                                     <label class="flex items-center gap-1 text-xs text-slate-500 whitespace-nowrap">
                                         <input type="checkbox" :name="`options[${i}][is_correct]`" :value="1"
                                                x-model="opt.is_correct"
@@ -167,6 +168,8 @@
                 </div>
 
                 @error('options') <p class="form-error">{{ $message }}</p> @enderror
+                @error('options.*.text') <p class="form-error">{{ $message }}</p> @enderror
+                @error('options.*.value') <p class="form-error">{{ $message }}</p> @enderror
 
                 <div class="flex items-center gap-2">
                     <input type="hidden" name="is_required" value="0">

@@ -19,9 +19,9 @@
         <thead>
             <tr>
                 <th>Cargo</th>
-                <th>Descripción</th>
+                <th class="hidden md:table-cell">Descripción</th>
                 <th class="text-center">Pruebas</th>
-                <th class="text-center">Candidatos</th>
+                <th class="text-center hidden md:table-cell">Candidatos</th>
                 <th class="text-center">Estado</th>
                 <th class="text-right">Acciones</th>
             </tr>
@@ -30,13 +30,13 @@
             @forelse($positions as $position)
             <tr>
                 <td class="font-medium text-slate-900">{{ $position->name }}</td>
-                <td class="text-slate-500 max-w-xs truncate">{{ $position->description ?? '—' }}</td>
+                <td class="hidden md:table-cell text-slate-500 max-w-xs truncate">{{ $position->description ?? '—' }}</td>
                 <td class="text-center">
                     <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">
                         {{ $position->tests->count() }}
                     </span>
                 </td>
-                <td class="text-center text-slate-600">{{ $position->candidates_count }}</td>
+                <td class="hidden md:table-cell text-center text-slate-600">{{ $position->candidates_count }}</td>
                 <td class="text-center">
                     @if($position->is_active)
                         <span class="badge-success">Activo</span>

@@ -10,6 +10,11 @@ return new class extends Migration
     {
         $admin = User::where('role', 'admin')->first() ?? User::first();
 
+        // Sin usuarios (BD vacía, p. ej. tests) no hay a quién asignar created_by: omitir.
+        if (!$admin) {
+            return;
+        }
+
         Test::updateOrCreate(
             ['test_type' => 'tsc_sl_h'],
             [

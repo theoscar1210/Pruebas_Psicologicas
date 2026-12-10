@@ -11,7 +11,9 @@
 </head>
 <body class="h-full bg-slate-50 font-sans antialiased">
 
-<div class="flex h-screen overflow-hidden" x-data="{ sidebarOpen: false }">
+<div class="flex h-screen overflow-hidden" x-data="{ sidebarOpen: false }"
+     x-effect="document.body.classList.toggle('overflow-hidden', sidebarOpen)"
+     @keydown.escape.window="sidebarOpen = false">
 
     {{-- ════════════════════════════════════════════════════════════════
          OVERLAY móvil (aparece detrás del sidebar cuando está abierto)
@@ -214,19 +216,23 @@
     <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
 
         {{-- Topbar --}}
-        <header class="bg-white border-b border-slate-100 px-4 lg:px-6 py-3 lg:py-4 flex items-center gap-2 flex-shrink-0 min-w-0">
+        <header class="bg-white border-b border-slate-100 px-4 lg:px-6 py-3 lg:py-4 flex flex-wrap items-center gap-2 sm:gap-3 flex-shrink-0 min-w-0">
             {{-- Hamburger (solo en móvil) --}}
             <button @click="sidebarOpen = true"
+                    :aria-expanded="sidebarOpen.toString()"
+                    aria-label="Abrir menú"
                     class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors flex-shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
 
-            <h1 class="flex-1 min-w-0 text-[15px] font-semibold text-slate-900 truncate">
-                @yield('header', 'Panel de Administración')
-            </h1>
-            <div class="flex items-center gap-1 flex-shrink-0 flex-wrap justify-end">
+            <div class="flex-1 min-w-0">
+                <h1 class="text-[15px] font-semibold text-slate-900 truncate">
+                    @yield('header', 'Panel de Administración')
+                </h1>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap justify-end w-full sm:w-auto sm:flex-shrink-0">
                 @yield('header-actions')
             </div>
         </header>
@@ -267,6 +273,25 @@
             @endif
             @endforeach
 
+        </div>
+        @endif
+
+        {{-- Errores de validación --}}
+        @if($errors->any())
+        <div class="px-4 lg:px-6 pt-4 flex-shrink-0">
+            <div class="alert-error" role="alert">
+                <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                </svg>
+                <div class="flex-1">
+                    <p class="font-medium">Revisa los siguientes campos:</p>
+                    <ul class="mt-1 list-disc list-inside space-y-0.5">
+                        @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
         </div>
         @endif
 
