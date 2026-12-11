@@ -19,12 +19,12 @@ class CandidatePolicy
 
     public function create(User $user): bool
     {
-        return in_array($user->role, ['admin', 'hr']);
+        return in_array($user->role, ['admin', 'hr', 'psicologo']);
     }
 
     public function update(User $user, Candidate $candidate): bool
     {
-        return in_array($user->role, ['admin', 'hr']);
+        return in_array($user->role, ['admin', 'hr', 'psicologo']);
     }
 
     // Solo admin puede eliminar un candidato y sus datos asociados
