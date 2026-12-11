@@ -60,6 +60,10 @@ class TscSlController extends Controller
             return redirect()->route('candidate.tsc-sl.module2', $assignment);
         }
 
+        if (!$this->hasConsent($candidate, $assignment)) {
+            return redirect()->route('candidate.tsc-sl.start', $assignment);
+        }
+
         return view('candidate.tsc-sl.module1', compact('candidate', 'assignment', 'session'));
     }
 
@@ -71,6 +75,10 @@ class TscSlController extends Controller
 
         $session = $this->getSession($candidate, $assignment);
         if (!$session || $session->status !== 'pending') {
+            return redirect()->route('candidate.tsc-sl.start', $assignment);
+        }
+
+        if (!$this->hasConsent($candidate, $assignment)) {
             return redirect()->route('candidate.tsc-sl.start', $assignment);
         }
 
@@ -247,6 +255,13 @@ class TscSlController extends Controller
     }
 
     // ── Helpers ────────────────────────────────────────────────────────────────
+
+    private function hasConsent(Candidate $candidate, TestAssignment $assignment): bool
+    {
+        return Consent::where('candidate_id', $candidate->id)
+            ->where('assignment_id', $assignment->id)
+            ->exists();
+    }
 
     private function resolveCandidate(TestAssignment $assignment): ?Candidate
     {

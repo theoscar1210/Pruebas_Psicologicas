@@ -20,6 +20,13 @@ class WarteggController extends Controller
         return $id ? Candidate::find($id) : null;
     }
 
+    private function hasConsent(Candidate $candidate, TestAssignment $assignment): bool
+    {
+        return Consent::where('candidate_id', $candidate->id)
+            ->where('assignment_id', $assignment->id)
+            ->exists();
+    }
+
     public function start(TestAssignment $assignment): View|RedirectResponse
     {
         $candidate = $this->candidate();
@@ -81,6 +88,11 @@ class WarteggController extends Controller
             return redirect()->route('candidate.wartegg.complete', $assignment);
         }
 
+        if (!$this->hasConsent($candidate, $assignment)) {
+            return redirect()->route('candidate.wartegg.start', $assignment)
+                ->with('info', 'Debes aceptar el consentimiento antes de iniciar la prueba.');
+        }
+
         if ($session->status === 'pending') {
             $session->update(['status' => 'in_progress', 'started_at' => now()]);
             $assignment->update(['status' => 'in_progress', 'started_at' => now()]);
@@ -94,6 +106,10 @@ class WarteggController extends Controller
         $candidate = $this->candidate();
         if (!$candidate || $assignment->candidate_id !== $candidate->id) {
             return response()->json(['error' => 'No autorizado'], 401);
+        }
+
+        if (!$this->hasConsent($candidate, $assignment)) {
+            return response()->json(['error' => 'Consentimiento requerido'], 403);
         }
 
         $validated = $request->validate([
