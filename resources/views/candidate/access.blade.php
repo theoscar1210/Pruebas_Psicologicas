@@ -8,12 +8,7 @@
     {{-- Panel izquierdo: decorativo --}}
     <div class="hidden lg:flex lg:w-1/2 bg-brand-950 flex-col justify-between p-12">
         <div class="flex items-center gap-3">
-            <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>
-                </svg>
-            </div>
+            <x-logo-mc variant="light" class="w-10 h-10 flex-shrink-0" />
             <span class="text-white font-semibold">{{ config('app.name') }}</span>
         </div>
 
@@ -55,12 +50,7 @@
 
             {{-- Logo mobile --}}
             <div class="flex items-center gap-3 mb-8 lg:hidden">
-                <div class="w-9 h-9 bg-brand-700 rounded-xl flex items-center justify-center">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>
-                    </svg>
-                </div>
+                <x-logo-mc class="w-10 h-10 flex-shrink-0" />
                 <span class="font-semibold text-slate-800">{{ config('app.name') }}</span>
             </div>
 

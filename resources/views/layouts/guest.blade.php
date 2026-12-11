@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'MenteClara') }}</title>
-    <link rel="icon" href="/images/isotipo.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/mc-favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet"/>
@@ -17,11 +17,7 @@
 
     {{-- Logo --}}
     <a href="/" class="flex items-center gap-3 mb-8 group">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm
-                    transition group-hover:scale-105"
-             style="border: 2px solid #0F766E; background: #F0FDFA; color: #0F766E">
-            MC
-        </div>
+        <x-logo-mc class="w-11 h-11 flex-shrink-0 transition group-hover:scale-105" />
         <div>
             <div class="font-bold text-lg leading-none transition group-hover:text-brand-700"
                  style="color: #0D3330">MenteClara</div>

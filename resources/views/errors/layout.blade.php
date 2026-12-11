@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') — {{ config('app.name') }}</title>
-    <link rel="icon" href="/images/isotipo.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/mc-favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet"/>
@@ -16,7 +16,7 @@
 
     {{-- Logo --}}
     <div class="flex items-center justify-center gap-3 mb-10">
-        <div class="login-mob-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm">MC</div>
+        <x-logo-mc class="w-11 h-11 flex-shrink-0" />
         <div class="text-left">
             <div class="login-mob-brand font-bold text-base leading-none">MenteClara</div>
             <div class="login-mob-sub text-xs tracking-wide">by Emma Naranjo</div>

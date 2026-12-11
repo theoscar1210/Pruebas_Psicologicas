@@ -90,6 +90,13 @@ body {
     letter-spacing: -0.5px;
 }
 
+.logo-img {
+    display: inline-block;
+    vertical-align: middle;
+    width: 40px;
+    height: 40px;
+}
+
 .logo-textos {
     display: inline-block;
     vertical-align: middle;

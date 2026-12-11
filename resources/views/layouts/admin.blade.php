@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel') — {{ config('app.name') }}</title>
-    <link rel="icon" href="/images/isotipo.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/mc-favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -46,16 +46,7 @@
         <div class="flex items-center gap-3 px-4 py-4 border-b border-white/5">
             {{-- Isotipo SVG inline --}}
             <div class="flex-shrink-0">
-                <svg width="36" height="36" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="23" cy="23" r="21" fill="#14B8A6" fill-opacity="0.14"/>
-                    <circle cx="23" cy="23" r="21" stroke="#14B8A6" stroke-width="1.5"/>
-                    <line x1="9" y1="31" x2="9" y2="15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="9" y1="15" x2="17" y2="24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="17" y1="24" x2="25" y2="15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-                    <line x1="25" y1="15" x2="25" y2="31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M39 17 C36 13 28 13 28 23 C28 33 36 33 39 29" stroke="#14B8A6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                    <circle cx="40" cy="10" r="3" fill="#14B8A6"/>
-                </svg>
+                <x-logo-mc variant="light" class="w-9 h-9" />
             </div>
             <div class="leading-tight overflow-hidden flex-1 min-w-0">
                 <p class="text-white text-[14px] font-bold tracking-tight truncate">MenteClara</p>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Nueva contraseña — MenteClara</title>
-    <link rel="icon" href="/images/isotipo.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/mc-favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet"/>
@@ -25,7 +25,7 @@
         <div class="login-dot-pattern absolute inset-0 opacity-10"></div>
 
         <div class="relative z-10 p-10 flex items-center gap-4">
-            <div class="login-logo-circle w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm tracking-tight">MC</div>
+            <x-logo-mc variant="light" class="w-12 h-12 flex-shrink-0" />
             <div>
                 <div class="login-brand-name font-bold text-xl leading-none">MenteClara</div>
                 <div class="login-brand-sub text-xs mt-0.5 tracking-wide">by Emma Naranjo</div>
@@ -53,7 +53,7 @@
 
         {{-- Logo móvil --}}
         <div class="lg:hidden flex items-center gap-3 mb-10">
-            <div class="login-mob-circle w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm">MC</div>
+            <x-logo-mc class="w-11 h-11 flex-shrink-0" />
             <div>
                 <div class="login-mob-brand font-bold text-lg leading-none">MenteClara</div>
                 <div class="login-mob-sub text-xs mt-0.5 tracking-wide">by Emma Naranjo</div>

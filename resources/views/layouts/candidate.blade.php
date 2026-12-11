@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Portal') — {{ config('app.name') }}</title>
-    <link rel="icon" href="/images/isotipo.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/mc-favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -18,16 +18,7 @@
     <nav class="bg-white border-b border-slate-100 sticky top-0 z-30">
         <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <svg width="28" height="28" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
-                    <circle cx="23" cy="23" r="21" fill="#14B8A6" fill-opacity="0.10" />
-                    <circle cx="23" cy="23" r="21" stroke="#0F766E" stroke-width="1.5" />
-                    <line x1="9" y1="31" x2="9" y2="15" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
-                    <line x1="9" y1="15" x2="17" y2="24" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
-                    <line x1="17" y1="24" x2="25" y2="15" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
-                    <line x1="25" y1="15" x2="25" y2="31" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
-                    <path d="M39 17 C36 13 28 13 28 23 C28 33 36 33 39 29" stroke="#0F766E" stroke-width="2.4" fill="none" stroke-linecap="round" />
-                    <circle cx="40" cy="10" r="3" fill="#14B8A6" />
-                </svg>
+                <x-logo-mc class="w-8 h-8 flex-shrink-0" />
                 <div class="leading-tight">
                     <span class="font-bold text-slate-800 text-sm tracking-tight">MenteClara</span>
                     <span class="text-[10px] text-slate-400 font-light italic block leading-none">by Emma Naranjo</span>
@@ -90,16 +81,7 @@
 
                 {{-- Logo + Evaluación Psicológica --}}
                 <div class="flex items-center gap-2">
-                    <svg width="22" height="22" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
-                        <circle cx="23" cy="23" r="21" fill="rgba(255,255,255,0.15)" />
-                        <circle cx="23" cy="23" r="21" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" />
-                        <line x1="9" y1="31" x2="9" y2="15" stroke="white" stroke-width="2.4" stroke-linecap="round" />
-                        <line x1="9" y1="15" x2="17" y2="24" stroke="white" stroke-width="2.4" stroke-linecap="round" />
-                        <line x1="17" y1="24" x2="25" y2="15" stroke="white" stroke-width="2.4" stroke-linecap="round" />
-                        <line x1="25" y1="15" x2="25" y2="31" stroke="white" stroke-width="2.4" stroke-linecap="round" />
-                        <path d="M39 17 C36 13 28 13 28 23 C28 33 36 33 39 29" stroke="rgba(255,255,255,0.85)" stroke-width="2.4" fill="none" stroke-linecap="round" />
-                        <circle cx="40" cy="10" r="3" fill="white" />
-                    </svg>
+                    <x-logo-mc variant="light" class="w-6 h-6 flex-shrink-0" />
                     <span class="text-sm font-semibold text-white">Evaluación Psicológica</span>
                 </div>
 

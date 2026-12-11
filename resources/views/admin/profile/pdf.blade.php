@@ -20,7 +20,7 @@
         {{-- ══ ENCABEZADO ══════════════════════════════════════════════════════════ --}}
         <div class="header">
             <div class="header-celda-logo">
-                <span class="logo-circulo">MC</span>
+                <img class="logo-img" src="data:image/svg+xml;base64,{{ base64_encode(file_get_contents(public_path('images/mc-isotipo-solid.svg'))) }}" width="40" height="40" alt="MC">
                 <span class="logo-textos">
                     <div class="logo-nombre">MenteClara</div>
                     <div class="logo-autor">by Emma Naranjo</div>
