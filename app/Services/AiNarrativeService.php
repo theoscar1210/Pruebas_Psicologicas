@@ -9,15 +9,18 @@ use Illuminate\Support\Facades\Log;
 
 class AiNarrativeService
 {
-    private const MODEL      = 'llama-3.3-70b-versatile';
     private const MAX_TOKENS = 600;
     private const ENDPOINT   = 'https://api.groq.com/openai/v1/chat/completions';
 
     private string $apiKey;
+    private string $model;
+    private string $reasoningEffort;
 
     public function __construct()
     {
         $this->apiKey = config('services.groq.key', '');
+        $this->model = config('services.groq.model', 'openai/gpt-oss-120b');
+        $this->reasoningEffort = config('services.groq.reasoning_effort', 'low');
     }
 
     /**
@@ -35,10 +38,11 @@ class AiNarrativeService
             ->timeout(60)
             ->retry(2, 800)
             ->post(self::ENDPOINT, [
-                'model'       => self::MODEL,
-                'max_tokens'  => 1800,
-                'temperature' => 0.65,
-                'messages'    => [
+                'model'            => $this->model,
+                'max_tokens'       => 2500,
+                'temperature'      => 0.65,
+                'reasoning_effort' => $this->reasoningEffort,
+                'messages'         => [
                     ['role' => 'system', 'content' => $this->fullReportSystemPrompt()],
                     ['role' => 'user',   'content' => $prompt],
                 ],
@@ -90,10 +94,11 @@ class AiNarrativeService
             ->timeout(30)
             ->retry(2, 500)
             ->post(self::ENDPOINT, [
-                'model'       => self::MODEL,
-                'max_tokens'  => self::MAX_TOKENS,
-                'temperature' => 0.7,
-                'messages'    => [
+                'model'            => $this->model,
+                'max_tokens'       => self::MAX_TOKENS,
+                'temperature'      => 0.7,
+                'reasoning_effort' => $this->reasoningEffort,
+                'messages'         => [
                     ['role' => 'system', 'content' => $this->systemPrompt()],
                     ['role' => 'user',   'content' => $prompt],
                 ],
