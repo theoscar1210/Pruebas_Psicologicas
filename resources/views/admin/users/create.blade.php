@@ -72,8 +72,11 @@
                     <label class="form-label">Contraseña <span class="form-required">*</span></label>
                     <input type="password" name="password" required
                            class="input {{ $errors->has('password') ? 'border-red-400' : '' }}"
-                           placeholder="Mínimo 8 caracteres"
+                           placeholder="Mínimo 10 caracteres"
                            autocomplete="new-password">
+                    <p class="text-xs text-slate-400 mt-1">
+                        Mínimo 10 caracteres, con mayúsculas, minúsculas y números.
+                    </p>
                     @error('password')
                         <p class="form-error">{{ $message }}</p>
                     @enderror

@@ -119,7 +119,7 @@
                                name="password"
                                required
                                autocomplete="new-password"
-                               placeholder="Mínimo 8 caracteres"
+                               placeholder="Mínimo 10 caracteres"
                                class="w-full px-3.5 py-2.5 pr-10 rounded-lg border text-sm bg-white text-gray-900 placeholder-gray-400
                                       transition duration-150 focus:outline-none focus:ring-2
                                       {{ $errors->has('password')
@@ -142,6 +142,10 @@
                                 <path d="M6 1a5 5 0 100 10A5 5 0 006 1zm.5 7.5h-1v-1h1v1zm0-2.5h-1V3.5h1V6z"/>
                             </svg>
                             {{ $message }}
+                        </p>
+                    @else
+                        <p class="mt-1.5 text-xs text-gray-500">
+                            Mínimo 10 caracteres, con mayúsculas, minúsculas y números.
                         </p>
                     @enderror
                 </div>
