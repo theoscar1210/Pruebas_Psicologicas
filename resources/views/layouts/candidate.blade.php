@@ -8,6 +8,7 @@
     <title>@yield('title', 'Portal') — {{ config('app.name') }}</title>
     <link rel="icon" href="/images/mc-favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
+    @include('partials.meta-og')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
